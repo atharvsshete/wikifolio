@@ -51,9 +51,9 @@ html.wf-active .vector-header-container {
 }
 
 html.wf-active .vector-header {
-  max-width: 1180px !important;
+  max-width: 1120px !important;
   margin: 0 auto !important;
-  min-height: 58px !important;
+  min-height: 56px !important;
   background: transparent !important;
   display: flex !important;
   align-items: center !important;
@@ -62,32 +62,53 @@ html.wf-active .vector-header {
 }
 
 html.wf-active .vector-header a,
-html.wf-active #mw-head a,
-html.wf-active .mw-logo-wordmark,
-html.wf-active .mw-logo-tagline {
-  color: var(--wf-fg) !important;
+html.wf-active #mw-head a {
+  color: var(--wf-fg-muted) !important;
+  text-decoration: none !important;
 }
 
-/* Keep search usable and styled as a Wikiwand-style clean pill */
+html.wf-active .mw-logo-wordmark {
+  font-family: var(--wf-ui-font) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--wf-fg-muted) !important;
+}
+
+html.wf-active .mw-logo-tagline {
+  display: none !important;
+}
+
+/* Wikiwand-style integrated search pill (no clunky separate button) */
+html.wf-active .vector-search-box form {
+  display: flex !important;
+  align-items: center !important;
+}
+
 html.wf-active .vector-search-box input[type="search"],
 html.wf-active .cdx-text-input__input,
 html.wf-active #searchInput {
-  background-color: var(--wf-surface) !important;
+  background-color: var(--wf-surface-alt) !important;
   color: var(--wf-fg) !important;
   border: 1px solid var(--wf-border) !important;
   border-radius: 999px !important;
-  padding: 8px 16px !important;
-  min-width: 260px !important;
+  padding: 8px 16px 8px 36px !important;
+  min-width: 280px !important;
   font-family: var(--wf-ui-font) !important;
-  font-size: 13.5px !important;
+  font-size: 13px !important;
   box-shadow: none !important;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%238b949e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 13px center !important;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
 html.wf-active .vector-search-box input[type="search"]:focus,
 html.wf-active .cdx-text-input__input:focus,
 html.wf-active #searchInput:focus {
   outline: none !important;
+  background-color: var(--wf-bg) !important;
   border-color: var(--wf-accent) !important;
   box-shadow: 0 0 0 3px var(--wf-accent-soft) !important;
 }
@@ -101,10 +122,7 @@ html.wf-active #searchInput::placeholder {
 html.wf-active .vector-search-box .cdx-button,
 html.wf-active .cdx-search-input__end-button,
 html.wf-active #searchButton {
-  background-color: var(--wf-surface-alt) !important;
-  color: var(--wf-fg) !important;
-  border: 1px solid var(--wf-border) !important;
-  border-radius: 999px !important;
+  display: none !important;
 }
 
 /* Vector Legacy header cleanup */
@@ -231,8 +249,8 @@ html.wf-active #wf-article-meta .wf-meta-pill {
 html.wf-active .mw-body-header,
 html.wf-active .vector-page-titlebar {
   box-shadow: none !important;
-  border-bottom: 1px solid var(--wf-border) !important;
-  padding-bottom: 14px !important;
+  border-bottom: none !important;
+  padding-bottom: 4px !important;
   margin-bottom: 18px !important;
   background: transparent !important;
 }
@@ -240,23 +258,26 @@ html.wf-active .vector-page-titlebar {
 html.wf-active #firstHeading,
 html.wf-active .mw-first-heading {
   font-family: var(--wf-font-heading) !important;
-  font-size: clamp(2rem, 3.4vw, 2.75rem) !important;
-  font-weight: 700 !important;
-  line-height: 1.18 !important;
-  letter-spacing: -0.02em !important;
+  font-size: clamp(2.15rem, 3.8vw, 2.95rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.03em !important;
   color: var(--wf-heading) !important;
   border-bottom: none !important;
-  margin: 0 0 6px 0 !important;
+  margin: 0 0 10px 0 !important;
   padding: 0 !important;
 }
 
 html.wf-active #siteSub {
   display: block !important;
   font-family: var(--wf-ui-font) !important;
-  font-size: 13px !important;
+  font-size: 12.5px !important;
   color: var(--wf-fg-muted) !important;
-  margin-bottom: 20px !important;
-  letter-spacing: 0.01em;
+  margin-bottom: 16px !important;
+}
+
+html.wf-active.wf-quiet-chrome #siteSub {
+  display: none !important;
 }
 
 html.wf-active .vector-page-toolbar,
@@ -303,21 +324,20 @@ html.wf-active .mw-parser-output li {
   margin-bottom: 0.4em !important;
 }
 
-/* Links */
+/* Links — Wikiwand-style clean accent links, underline smoothly on hover */
 html.wf-active #mw-content-text a,
 html.wf-active #bodyContent a {
   color: var(--wf-accent) !important;
-  text-decoration: underline !important;
-  text-decoration-color: color-mix(in srgb, var(--wf-accent) 32%, transparent) !important;
-  text-underline-offset: 0.18em !important;
-  text-decoration-thickness: 1px !important;
-  transition: color 120ms ease, text-decoration-color 120ms ease;
+  text-decoration: none !important;
+  text-underline-offset: 0.22em !important;
+  text-decoration-thickness: 1.5px !important;
+  transition: color 120ms ease, opacity 120ms ease;
 }
 
 html.wf-active #mw-content-text a:hover,
 html.wf-active #bodyContent a:hover {
   color: var(--wf-accent-hover) !important;
-  text-decoration-color: currentColor !important;
+  text-decoration: underline !important;
 }
 
 html.wf-active #mw-content-text a.new {
@@ -390,34 +410,40 @@ html.wf-active .mw-editsection {
 }
 
 /* --------------------------------------------------------------------------
-   Card-styled Infoboxes
+   Card-styled "Quick Facts" Infoboxes (Seamless rounded card)
    -------------------------------------------------------------------------- */
 html.wf-active .infobox,
 html.wf-active table.infobox {
   float: right !important;
   clear: right !important;
-  width: 296px !important;
+  width: 306px !important;
   max-width: 44% !important;
-  margin: 0.25rem 0 1.5rem 1.75rem !important;
+  margin: 0.25rem 0 1.75rem 2rem !important;
   padding: 0 !important;
   background-color: var(--wf-surface) !important;
   color: var(--wf-fg) !important;
   border: 1px solid var(--wf-border) !important;
-  border-radius: var(--wf-radius) !important;
+  border-radius: 16px !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
   overflow: hidden !important;
   box-shadow: var(--wf-shadow) !important;
   font-family: var(--wf-ui-font) !important;
-  font-size: 13.5px !important;
-  line-height: 1.48 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+html.wf-active table.infobox:has(> caption) {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-top: none !important;
 }
 
 html.wf-active .infobox th,
 html.wf-active .infobox td {
-  padding: 8px 12px !important;
+  padding: 9px 14px !important;
   border: none !important;
-  border-bottom: 1px solid var(--wf-border) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--wf-border) 65%, transparent) !important;
   vertical-align: top !important;
   color: var(--wf-fg) !important;
   background-color: transparent !important;
@@ -433,27 +459,31 @@ html.wf-active .infobox .infobox-above,
 html.wf-active .infobox caption {
   background-color: var(--wf-surface-alt) !important;
   color: var(--wf-heading) !important;
-  font-family: var(--wf-font-heading) !important;
-  font-size: 16px !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 14.5px !important;
   font-weight: 700 !important;
-  padding: 12px 14px !important;
-  text-align: center !important;
+  letter-spacing: -0.01em !important;
+  padding: 13px 16px !important;
+  text-align: left !important;
   border-bottom: 1px solid var(--wf-border) !important;
 }
 
 html.wf-active .infobox caption {
   border: 1px solid var(--wf-border) !important;
-  border-bottom: none !important;
-  border-radius: var(--wf-radius) var(--wf-radius) 0 0 !important;
+  border-bottom: 1px solid var(--wf-border) !important;
+  border-radius: 16px 16px 0 0 !important;
+  margin: 0 !important;
 }
 
 html.wf-active .infobox .infobox-header {
-  background-color: var(--wf-surface-alt) !important;
-  color: var(--wf-heading) !important;
-  font-weight: 600 !important;
-  font-size: 12.5px !important;
+  background-color: transparent !important;
+  color: var(--wf-fg-muted) !important;
+  font-weight: 700 !important;
+  font-size: 10.5px !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.04em !important;
+  letter-spacing: 0.08em !important;
+  padding-top: 14px !important;
+  padding-bottom: 6px !important;
 }
 
 html.wf-active .infobox .infobox-label {
@@ -611,13 +641,13 @@ html.wf-active .mw-parser-output pre {
 }
 
 html.wf-active .hatnote {
-  background-color: var(--wf-surface) !important;
-  border-left: 3px solid var(--wf-border) !important;
-  border-radius: 6px !important;
-  padding: 8px 14px !important;
-  margin: 0.8em 0 1.2em !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 1.4em !important;
   font-family: var(--wf-ui-font) !important;
-  font-size: 13.5px !important;
+  font-size: 13px !important;
+  font-style: italic !important;
   color: var(--wf-fg-muted) !important;
 }
 

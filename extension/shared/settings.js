@@ -7,8 +7,8 @@
   const DEFAULT_SETTINGS = Object.freeze({
     enabled: true,
     theme: 'system', // system | light | sepia | sage | slate | oled
-    fontFamily: 'serif', // serif | sans | humanist | mono
-    fontSize: 18, // 14..24
+    fontFamily: 'sans', // serif | sans | humanist | mono
+    fontSize: 17, // 14..24
     lineHeight: 1.72, // 1.35..2.1
     width: 'medium', // narrow | medium | wide
     showToc: true,
@@ -28,18 +28,18 @@
       swatchAccent: '#1d4ed8',
       vars: {
         '--wf-bg': '#ffffff',
-        '--wf-surface': '#f8fafc',
-        '--wf-surface-alt': '#f1f5f9',
-        '--wf-fg': '#1e293b',
-        '--wf-fg-muted': '#526071',
-        '--wf-heading': '#0f172a',
-        '--wf-accent': '#1d4ed8',
-        '--wf-accent-hover': '#1e40af',
-        '--wf-accent-soft': 'rgba(29, 78, 216, 0.09)',
-        '--wf-border': '#e2e8f0',
-        '--wf-shadow': '0 4px 20px rgba(15, 23, 42, 0.05)',
-        '--wf-code-bg': '#f1f5f9',
-        '--wf-quote-bg': '#f8fafc'
+        '--wf-surface': '#fbfcfd',
+        '--wf-surface-alt': '#f3f5f8',
+        '--wf-fg': '#24292f',
+        '--wf-fg-muted': '#656d76',
+        '--wf-heading': '#0d1117',
+        '--wf-accent': '#2563eb',
+        '--wf-accent-hover': '#1d4ed8',
+        '--wf-accent-soft': 'rgba(37, 99, 235, 0.08)',
+        '--wf-border': '#eaeef2',
+        '--wf-shadow': '0 2px 12px rgba(15, 23, 42, 0.04)',
+        '--wf-code-bg': '#f4f6f8',
+        '--wf-quote-bg': '#f9fafb'
       }
     },
     sepia: {
@@ -144,25 +144,25 @@
     serif: {
       id: 'serif',
       label: 'Editorial Serif',
-      body: "'Iowan Old Style', 'Charter', 'Georgia', 'Cambria', 'Times New Roman', serif",
-      heading: "'Iowan Old Style', 'Charter', 'Georgia', 'Cambria', serif"
+      body: "'Newsreader', 'Charter', 'Iowan Old Style', 'Georgia', serif",
+      heading: "'Newsreader', 'Charter', 'Iowan Old Style', 'Georgia', serif"
     },
     sans: {
       id: 'sans',
       label: 'Modern Sans',
-      body: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-      heading: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      body: "'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Roboto, sans-serif",
+      heading: "'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Roboto, sans-serif"
     },
     humanist: {
       id: 'humanist',
       label: 'Humanist',
-      body: "'Optima', 'Candara', 'Noto Sans', 'Gill Sans', 'Trebuchet MS', sans-serif",
-      heading: "'Iowan Old Style', 'Georgia', serif"
+      body: "'Atkinson Hyperlegible', 'Optima', 'Candara', 'Noto Sans', sans-serif",
+      heading: "'Charter', 'Iowan Old Style', 'Georgia', serif"
     },
     mono: {
       id: 'mono',
       label: 'Monospace',
-      body: "'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace",
+      body: "'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace",
       heading: "'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace"
     }
   });
