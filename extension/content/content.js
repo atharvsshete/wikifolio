@@ -9,6 +9,9 @@
   const TOC_SIDEBAR_ID = 'wf-toc-sidebar';
   const TOC_MOBILE_BTN_ID = 'wf-toc-mobile-btn';
   const TOC_BACKDROP_ID = 'wf-toc-backdrop';
+  const SIDEBAR_EXPAND_ID = 'wf-sidebar-expand-btn';
+  const ARTICLE_META_ID = 'wf-article-meta';
+  const LIGHTBOX_ID = 'wf-lightbox';
   const FLOAT_TRIGGER_ID = 'wf-floating-trigger';
   const QUICK_PANEL_ID = 'wf-quick-panel';
 
@@ -237,10 +240,37 @@
     if (oldBtn) oldBtn.remove();
     const oldBackdrop = document.getElementById(TOC_BACKDROP_ID);
     if (oldBackdrop) oldBackdrop.remove();
+    const oldExpand = document.getElementById(SIDEBAR_EXPAND_ID);
+    if (oldExpand) oldExpand.remove();
 
     const sidebar = document.createElement('nav');
     sidebar.id = TOC_SIDEBAR_ID;
     sidebar.setAttribute('aria-label', 'Table of contents');
+
+    // Wikiwand-style top brand bar + desktop collapse button
+    const brandBar = document.createElement('div');
+    brandBar.className = 'wf-toc-brandbar';
+
+    const brand = document.createElement('span');
+    brand.className = 'wf-toc-brand';
+    const dot = document.createElement('span');
+    dot.className = 'wf-toc-brand-dot';
+    brand.appendChild(dot);
+    brand.appendChild(document.createTextNode('WikiFolio'));
+
+    const collapseBtn = document.createElement('button');
+    collapseBtn.type = 'button';
+    collapseBtn.className = 'wf-toc-collapse-btn';
+    collapseBtn.title = 'Collapse sidebar';
+    collapseBtn.setAttribute('aria-label', 'Collapse table of contents sidebar');
+    collapseBtn.textContent = '‹';
+    collapseBtn.addEventListener('click', () => {
+      document.documentElement.classList.add('wf-sidebar-collapsed');
+    });
+
+    brandBar.appendChild(brand);
+    brandBar.appendChild(collapseBtn);
+    sidebar.appendChild(brandBar);
 
     const progressWrap = document.createElement('div');
     progressWrap.className = 'wf-toc-progress';
@@ -254,7 +284,7 @@
 
     const title = document.createElement('span');
     title.className = 'wf-toc-title';
-    title.textContent = 'Contents';
+    title.textContent = 'Table of Contents';
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -325,6 +355,48 @@
 
     sidebar.appendChild(list);
 
+    // Wikiwand-style bottom utility bar inside docked sidebar
+    const footer = document.createElement('div');
+    footer.className = 'wf-toc-footer';
+
+    const styleBtn = document.createElement('button');
+    styleBtn.type = 'button';
+    styleBtn.className = 'wf-toc-foot-btn';
+    styleBtn.textContent = 'Aa Style';
+    styleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const panel = document.getElementById(QUICK_PANEL_ID);
+      if (panel) {
+        panel.classList.toggle('wf-open');
+        syncQuickPanelState();
+      }
+    });
+
+    const amoledBtn = document.createElement('button');
+    amoledBtn.type = 'button';
+    amoledBtn.className = 'wf-toc-foot-btn';
+    amoledBtn.id = 'wf-sidebar-amoled-btn';
+    amoledBtn.textContent = currentSettings.theme === 'oled' ? 'Light' : 'AMOLED';
+    amoledBtn.addEventListener('click', () => {
+      const nextTheme = currentSettings.theme === 'oled' ? 'light' : 'oled';
+      updateSettingFromPage({ theme: nextTheme });
+    });
+
+    footer.appendChild(styleBtn);
+    footer.appendChild(amoledBtn);
+    sidebar.appendChild(footer);
+
+    // Desktop expand button when sidebar is collapsed
+    const expandBtn = document.createElement('button');
+    expandBtn.id = SIDEBAR_EXPAND_ID;
+    expandBtn.type = 'button';
+    expandBtn.title = 'Expand sidebar';
+    expandBtn.setAttribute('aria-label', 'Expand table of contents sidebar');
+    expandBtn.textContent = '›';
+    expandBtn.addEventListener('click', () => {
+      document.documentElement.classList.remove('wf-sidebar-collapsed');
+    });
+
     // Mobile drawer trigger + backdrop
     const mobileBtn = document.createElement('button');
     mobileBtn.id = TOC_MOBILE_BTN_ID;
@@ -339,6 +411,7 @@
 
     document.body.appendChild(backdrop);
     document.body.appendChild(sidebar);
+    document.body.appendChild(expandBtn);
     document.body.appendChild(mobileBtn);
 
     setupScrollSpy(progressBar);
@@ -614,6 +687,10 @@
   }
 
   function syncQuickPanelState() {
+    const amoledBtn = document.getElementById('wf-sidebar-amoled-btn');
+    if (amoledBtn) {
+      amoledBtn.textContent = currentSettings.theme === 'oled' ? 'Light' : 'AMOLED';
+    }
     const panel = document.getElementById(QUICK_PANEL_ID);
     if (!panel) return;
     panel.querySelectorAll('[data-wf-action="theme"]').forEach((btn) => {
@@ -626,12 +703,90 @@
     if (sizeVal) sizeVal.textContent = currentSettings.fontSize + 'px';
   }
 
+  function buildArticleMeta() {
+    if (document.getElementById(ARTICLE_META_ID)) return;
+    const heading = document.getElementById('firstHeading');
+    const content = document.querySelector('#mw-content-text .mw-parser-output');
+    if (!heading || !content) return;
+
+    const text = (content.innerText || content.textContent || '').trim();
+    const words = text ? text.split(/\s+/).length : 0;
+    const mins = Math.max(1, Math.round(words / 220));
+
+    const meta = document.createElement('div');
+    meta.id = ARTICLE_META_ID;
+
+    const pill = document.createElement('span');
+    pill.className = 'wf-meta-pill';
+    pill.textContent = `${mins} min read`;
+
+    const sep = document.createElement('span');
+    sep.textContent = `· ${words.toLocaleString()} words`;
+
+    meta.appendChild(pill);
+    meta.appendChild(sep);
+    heading.insertAdjacentElement('afterend', meta);
+  }
+
+  function buildLightbox() {
+    if (document.getElementById(LIGHTBOX_ID)) return;
+
+    const lb = document.createElement('div');
+    lb.id = LIGHTBOX_ID;
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-label', 'Media preview');
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'wf-lb-close';
+    closeBtn.setAttribute('aria-label', 'Close media preview');
+    closeBtn.textContent = '×';
+
+    const img = document.createElement('img');
+    img.alt = '';
+
+    const cap = document.createElement('div');
+    cap.className = 'wf-lb-caption';
+
+    lb.appendChild(closeBtn);
+    lb.appendChild(img);
+    lb.appendChild(cap);
+    document.body.appendChild(lb);
+
+    const close = () => lb.classList.remove('wf-open');
+    closeBtn.addEventListener('click', close);
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const contentRoot = document.getElementById('mw-content-text');
+    if (!contentRoot) return;
+    contentRoot.addEventListener('click', (e) => {
+      if (!document.documentElement.classList.contains('wf-active')) return;
+      const targetImg = e.target.closest('figure img, .infobox img');
+      if (!targetImg || !targetImg.src) return;
+      if (targetImg.classList.contains('mwe-math-fallback-image-inline') || targetImg.classList.contains('mwe-math-fallback-image-display')) return;
+      e.preventDefault();
+      img.src = targetImg.currentSrc || targetImg.src;
+      img.alt = targetImg.alt || '';
+      const fig = targetImg.closest('figure');
+      const figcaption = fig ? fig.querySelector('figcaption') : null;
+      cap.textContent = (figcaption ? figcaption.textContent.trim() : '') || targetImg.alt || '';
+      lb.classList.add('wf-open');
+    });
+  }
+
   function initDomEnhancements() {
     if (domInitialized) return;
     domInitialized = true;
     wrapWikitables();
+    buildArticleMeta();
     buildStickyToc();
     buildFloatingTrigger();
+    buildLightbox();
     applySettingsToRoot(currentSettings);
   }
 
