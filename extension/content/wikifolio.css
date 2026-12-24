@@ -51,14 +51,63 @@ html.wf-active .vector-header-container {
 }
 
 html.wf-active .vector-header {
-  max-width: 1120px !important;
+  max-width: 1160px !important;
   margin: 0 auto !important;
-  min-height: 56px !important;
+  min-height: 60px !important;
   background: transparent !important;
-  display: flex !important;
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
   align-items: center !important;
-  justify-content: space-between !important;
   gap: 16px !important;
+}
+
+html.wf-active .vector-header-start {
+  justify-self: start !important;
+}
+
+html.wf-active .vector-header-end {
+  justify-self: center !important;
+  grid-column: 2 !important;
+}
+
+#wf-header-actions {
+  display: none;
+}
+
+html.wf-active #wf-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  grid-column: 3;
+}
+
+html.wf-active #wf-header-actions .wf-hdr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--wf-surface-alt);
+  color: var(--wf-fg);
+  border: 1px solid var(--wf-border);
+  font-family: var(--wf-ui-font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+html.wf-active #wf-header-actions .wf-hdr-btn:hover {
+  border-color: var(--wf-accent);
+  color: var(--wf-accent);
+}
+
+html.wf-active #wf-header-actions .wf-hdr-btn.wf-hdr-active {
+  background: var(--wf-accent-soft);
+  border-color: var(--wf-accent);
+  color: var(--wf-accent);
 }
 
 html.wf-active .vector-header a,
@@ -69,9 +118,9 @@ html.wf-active #mw-head a {
 
 html.wf-active .mw-logo-wordmark {
   font-family: var(--wf-ui-font) !important;
-  font-size: 12.5px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.12em !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: var(--wf-fg-muted) !important;
 }
@@ -80,10 +129,11 @@ html.wf-active .mw-logo-tagline {
   display: none !important;
 }
 
-/* Wikiwand-style integrated search pill (no clunky separate button) */
+/* Wikiwand-style centered integrated search pill */
 html.wf-active .vector-search-box form {
   display: flex !important;
   align-items: center !important;
+  position: relative !important;
 }
 
 html.wf-active .vector-search-box input[type="search"],
@@ -93,15 +143,16 @@ html.wf-active #searchInput {
   color: var(--wf-fg) !important;
   border: 1px solid var(--wf-border) !important;
   border-radius: 999px !important;
-  padding: 8px 16px 8px 36px !important;
-  min-width: 280px !important;
+  padding: 8px 36px 8px 38px !important;
+  width: 340px !important;
+  max-width: 44vw !important;
   font-family: var(--wf-ui-font) !important;
-  font-size: 13px !important;
+  font-size: 13.5px !important;
   box-shadow: none !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%238b949e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
-  background-position: 13px center !important;
-  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  background-position: 14px center !important;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease, width 180ms ease;
 }
 
 html.wf-active .vector-search-box input[type="search"]:focus,
@@ -244,28 +295,35 @@ html.wf-active #wf-article-meta .wf-meta-pill {
 }
 
 /* --------------------------------------------------------------------------
-   Article Header & Typography
+   Wikiwand-Style Editorial Hero Header & Magazine Lead Deck
    -------------------------------------------------------------------------- */
 html.wf-active .mw-body-header,
 html.wf-active .vector-page-titlebar {
   box-shadow: none !important;
-  border-bottom: none !important;
-  padding-bottom: 4px !important;
-  margin-bottom: 18px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--wf-border) 75%, transparent) !important;
+  padding: 4px 0 22px 0 !important;
+  margin-bottom: 24px !important;
   background: transparent !important;
 }
 
 html.wf-active #firstHeading,
 html.wf-active .mw-first-heading {
   font-family: var(--wf-font-heading) !important;
-  font-size: clamp(2.15rem, 3.8vw, 2.95rem) !important;
+  font-size: clamp(2.35rem, 4.1vw, 3.15rem) !important;
   font-weight: 800 !important;
-  line-height: 1.12 !important;
-  letter-spacing: -0.03em !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.035em !important;
   color: var(--wf-heading) !important;
   border-bottom: none !important;
-  margin: 0 0 10px 0 !important;
+  margin: 0 0 12px 0 !important;
   padding: 0 !important;
+}
+
+/* Magazine lead deck feel on opening paragraph */
+html.wf-active .mw-parser-output > p:first-of-type {
+  font-size: 1.07em !important;
+  line-height: 1.66 !important;
+  color: var(--wf-heading) !important;
 }
 
 html.wf-active #siteSub {
@@ -953,7 +1011,9 @@ html.wf-active.wf-show-toc.wf-has-toc.wf-sidebar-collapsed #wf-toc-sidebar {
 }
 
 #wf-toc-sidebar .wf-toc-link {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   padding: 7px 10px 7px 12px;
   border-radius: 8px;
   color: var(--wf-fg-muted) !important;
@@ -962,6 +1022,47 @@ html.wf-active.wf-show-toc.wf-has-toc.wf-sidebar-collapsed #wf-toc-sidebar {
   line-height: 1.38;
   transition: background-color 120ms ease, color 120ms ease;
   border-left: 2.5px solid transparent;
+}
+
+#wf-toc-sidebar .wf-toc-num {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.52;
+  min-width: 18px;
+  flex-shrink: 0;
+}
+
+/* Instant Local Citation Hover Popover (Wikiwand-style) */
+#wf-cite-popover {
+  display: none;
+  position: fixed;
+  z-index: 190;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--wf-surface);
+  color: var(--wf-fg);
+  border: 1px solid var(--wf-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  font-family: var(--wf-ui-font);
+  font-size: 12.5px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+html.wf-active #wf-cite-popover.wf-open {
+  display: block;
+}
+
+#wf-cite-popover .wf-cite-tag {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wf-accent);
+  margin-bottom: 4px;
 }
 
 #wf-toc-sidebar .wf-toc-link:hover {
@@ -1273,6 +1374,15 @@ html.wf-active #wf-quick-panel.wf-open {
     padding: 0 14px !important;
   }
 
+  html.wf-active .vector-header {
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+
+  html.wf-active #wf-header-actions {
+    display: none !important;
+  }
+
   html.wf-active .mw-logo-tagline {
     display: none !important;
   }
@@ -1280,7 +1390,8 @@ html.wf-active #wf-quick-panel.wf-open {
   html.wf-active .vector-search-box input[type="search"],
   html.wf-active .cdx-text-input__input,
   html.wf-active #searchInput {
-    width: 155px !important;
+    width: 185px !important;
+    max-width: 55vw !important;
   }
 
   html.wf-active .mw-content-container,

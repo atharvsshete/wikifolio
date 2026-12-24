@@ -12,6 +12,8 @@
   const SIDEBAR_EXPAND_ID = 'wf-sidebar-expand-btn';
   const ARTICLE_META_ID = 'wf-article-meta';
   const LIGHTBOX_ID = 'wf-lightbox';
+  const HEADER_ACTIONS_ID = 'wf-header-actions';
+  const CITE_POPOVER_ID = 'wf-cite-popover';
   const FLOAT_TRIGGER_ID = 'wf-floating-trigger';
   const QUICK_PANEL_ID = 'wf-quick-panel';
 
@@ -322,10 +324,23 @@
       tocItems.push({ el: firstHeading, link: topLink, id: 'firstHeading' });
     }
 
+    let h2Count = 0;
+    let h3Count = 0;
+
     rawHeadings.forEach((heading, idx) => {
       const level = Number(heading.tagName.slice(1)) || 2;
       const id = extractHeadingId(heading, idx + 1);
       const label = extractHeadingText(heading);
+
+      let numText = '';
+      if (level === 2) {
+        h2Count += 1;
+        h3Count = 0;
+        numText = String(h2Count);
+      } else if (level === 3) {
+        h3Count += 1;
+        numText = `${h2Count}.${h3Count}`;
+      }
 
       const li = document.createElement('li');
       li.className = 'wf-toc-item wf-toc-level-' + level;
@@ -333,8 +348,17 @@
       const link = document.createElement('a');
       link.className = 'wf-toc-link';
       link.href = '#' + encodeURIComponent(id);
-      link.textContent = label;
       link.dataset.wfTarget = id;
+
+      if (numText) {
+        const numSpan = document.createElement('span');
+        numSpan.className = 'wf-toc-num';
+        numSpan.textContent = numText;
+        link.appendChild(numSpan);
+      }
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = label;
+      link.appendChild(labelSpan);
 
       link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -691,6 +715,11 @@
     if (amoledBtn) {
       amoledBtn.textContent = currentSettings.theme === 'oled' ? 'Light' : 'AMOLED';
     }
+    const hdrAmoled = document.getElementById('wf-hdr-amoled-btn');
+    if (hdrAmoled) {
+      hdrAmoled.classList.toggle('wf-hdr-active', currentSettings.theme === 'oled');
+      hdrAmoled.textContent = currentSettings.theme === 'oled' ? '● AMOLED' : '☾ AMOLED';
+    }
     const panel = document.getElementById(QUICK_PANEL_ID);
     if (!panel) return;
     panel.querySelectorAll('[data-wf-action="theme"]').forEach((btn) => {
@@ -701,6 +730,109 @@
     });
     const sizeVal = document.getElementById('wf-qp-size-val');
     if (sizeVal) sizeVal.textContent = currentSettings.fontSize + 'px';
+  }
+
+  function buildHeaderActions() {
+    if (document.getElementById(HEADER_ACTIONS_ID)) return;
+    const header = document.querySelector('.vector-header') || document.getElementById('mw-head');
+    if (!header) return;
+
+    const actions = document.createElement('div');
+    actions.id = HEADER_ACTIONS_ID;
+
+    const amoledBtn = document.createElement('button');
+    amoledBtn.type = 'button';
+    amoledBtn.id = 'wf-hdr-amoled-btn';
+    amoledBtn.className = 'wf-hdr-btn';
+    amoledBtn.title = 'Toggle AMOLED Black theme';
+    amoledBtn.textContent = currentSettings.theme === 'oled' ? '● AMOLED' : '☾ AMOLED';
+    amoledBtn.addEventListener('click', () => {
+      const next = currentSettings.theme === 'oled' ? 'light' : 'oled';
+      updateSettingFromPage({ theme: next });
+    });
+
+    const styleBtn = document.createElement('button');
+    styleBtn.type = 'button';
+    styleBtn.className = 'wf-hdr-btn';
+    styleBtn.title = 'Reading & Typography Controls';
+    styleBtn.textContent = 'Aa';
+    styleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const panel = document.getElementById(QUICK_PANEL_ID);
+      if (panel) {
+        panel.classList.toggle('wf-open');
+        syncQuickPanelState();
+      }
+    });
+
+    const cssBtn = document.createElement('button');
+    cssBtn.type = 'button';
+    cssBtn.className = 'wf-hdr-btn';
+    cssBtn.title = 'Open Custom CSS Studio';
+    cssBtn.textContent = 'CSS';
+    cssBtn.addEventListener('click', () => {
+      if (typeof browser !== 'undefined' && browser.runtime && browser.runtime.sendMessage) {
+        browser.runtime.sendMessage({ type: 'WIKIFOLIO_OPEN_OPTIONS' }).catch(() => {});
+      }
+    });
+
+    actions.appendChild(amoledBtn);
+    actions.appendChild(styleBtn);
+    actions.appendChild(cssBtn);
+    header.appendChild(actions);
+
+    // Wikiwand-style '/' shortcut to focus Wikipedia search
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+  }
+
+  function buildCitationPopovers() {
+    if (document.getElementById(CITE_POPOVER_ID)) return;
+    const contentRoot = document.getElementById('mw-content-text');
+    if (!contentRoot) return;
+
+    const pop = document.createElement('div');
+    pop.id = CITE_POPOVER_ID;
+    const tag = document.createElement('span');
+    tag.className = 'wf-cite-tag';
+    const body = document.createElement('div');
+    pop.appendChild(tag);
+    pop.appendChild(body);
+    document.body.appendChild(pop);
+
+    contentRoot.addEventListener('mouseover', (e) => {
+      if (!document.documentElement.classList.contains('wf-active')) return;
+      const refLink = e.target.closest('sup.reference a[href^="#"]');
+      if (!refLink) return;
+      const targetId = decodeURIComponent(refLink.getAttribute('href').slice(1));
+      const note = document.getElementById(targetId);
+      if (!note) return;
+
+      tag.textContent = 'Reference ' + refLink.textContent.trim();
+      body.textContent = note.textContent.trim().slice(0, 320);
+
+      const rect = refLink.getBoundingClientRect();
+      pop.classList.add('wf-open');
+      const popRect = pop.getBoundingClientRect();
+      const left = Math.min(window.innerWidth - popRect.width - 16, Math.max(16, rect.left - popRect.width / 2 + rect.width / 2));
+      const top = Math.max(16, rect.top - popRect.height - 10);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    });
+
+    contentRoot.addEventListener('mouseout', (e) => {
+      if (e.target.closest('sup.reference a[href^="#"]')) {
+        pop.classList.remove('wf-open');
+      }
+    });
   }
 
   function buildArticleMeta() {
@@ -783,10 +915,12 @@
     if (domInitialized) return;
     domInitialized = true;
     wrapWikitables();
+    buildHeaderActions();
     buildArticleMeta();
     buildStickyToc();
     buildFloatingTrigger();
     buildLightbox();
+    buildCitationPopovers();
     applySettingsToRoot(currentSettings);
   }
 
