@@ -17,7 +17,7 @@
    - **Quiet Chrome** mode tucks away noisy banners (`#siteNotice`, `.ambox`) and reveals `[edit]` links cleanly on heading hover.
 
 2. **Themes & Typography Controls**
-   - **6 Themes + System OS Sync**: System, Crisp Light, Warm Sepia, Soft Sage, Slate Dark, and Midnight OLED — with high-contrast styling for text, links, infoboxes, tables, navboxes, and automatic dark-theme inversion for Wikipedia math formula images.
+   - **6 Themes + System OS Sync**: System, Crisp Light, Warm Sepia, Soft Sage, Slate Dark, and **AMOLED Black** (true `#000000` background and surfaces) — with high-contrast styling for text, links, infoboxes, tables, navboxes, and automatic dark-theme inversion for Wikipedia math formula images.
    - **Typography & Layout**: Editorial Serif, Modern Sans, Humanist, and Monospace presets; Font Size (`14px`–`24px`), Line Height (`1.35`–`2.10`), and Reading Column Width (Narrow / Medium / Wide).
    - Accessible from the minimalist toolbar popup or the optional subtle floating `Aa` trigger on Wikipedia.
 

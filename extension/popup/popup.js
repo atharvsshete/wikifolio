@@ -10,7 +10,7 @@
     sepia: 'Warm Sepia',
     sage: 'Soft Sage',
     slate: 'Slate Dark',
-    oled: 'Midnight OLED'
+    oled: 'AMOLED Black'
   };
 
   let state = WF.sanitizeSettings(WF.DEFAULT_SETTINGS);

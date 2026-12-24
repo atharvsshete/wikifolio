@@ -656,11 +656,17 @@ html.wf-active.wf-dark .mwe-math-element svg {
 }
 
 html.wf-active.wf-dark .mw-parser-output [style*="background-color: white"],
+html.wf-active.wf-dark .mw-parser-output [style*="background: white"],
 html.wf-active.wf-dark .mw-parser-output [style*="background-color:#fff"],
+html.wf-active.wf-dark .mw-parser-output [style*="background-color: #fff"],
 html.wf-active.wf-dark .mw-parser-output [style*="background:#fff"],
+html.wf-active.wf-dark .mw-parser-output [style*="background: #fff"],
 html.wf-active.wf-dark .mw-parser-output [style*="background: #f8f9fa"],
 html.wf-active.wf-dark .mw-parser-output [style*="background-color: #f8f9fa"],
-html.wf-active.wf-dark .mw-parser-output [style*="background:#f8f9fa"] {
+html.wf-active.wf-dark .mw-parser-output [style*="background:#f8f9fa"],
+html.wf-active.wf-dark .mw-parser-output [style*="background:#eaecf0"],
+html.wf-active.wf-dark .mw-parser-output [style*="background: #eaecf0"],
+html.wf-active.wf-dark .mw-parser-output [style*="background-color: #eaecf0"] {
   background-color: var(--wf-surface) !important;
   color: var(--wf-fg) !important;
 }

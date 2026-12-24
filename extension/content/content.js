@@ -483,7 +483,7 @@
       ['sepia', 'Sepia'],
       ['sage', 'Sage'],
       ['slate', 'Slate'],
-      ['oled', 'OLED']
+      ['oled', 'AMOLED']
     ];
     for (const [id, label] of themeChoices) {
       const btn = document.createElement('button');

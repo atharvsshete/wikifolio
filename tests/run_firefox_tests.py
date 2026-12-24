@@ -352,6 +352,9 @@ def run_tests():
                 assert style_info["isDark"] == expect_dark, f"Dark flag mismatch for {theme_id}"
                 if expect_dark:
                     assert "invert" in style_info["mathFilter"], f"Math invert missing in {theme_id}: {style_info['mathFilter']}"
+                if theme_id == "oled":
+                    assert style_info["bg"] == "rgb(0, 0, 0)", f"AMOLED body bg not pure black: {style_info['bg']}"
+                    assert style_info["infoboxBg"] == "rgb(0, 0, 0)", f"AMOLED infobox surface not pure black: {style_info['infoboxBg']}"
                 if shot_path:
                     time.sleep(0.15)
                     driver.screenshot(shot_path)

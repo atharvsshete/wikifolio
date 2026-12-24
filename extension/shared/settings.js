@@ -116,26 +116,26 @@
     },
     oled: {
       id: 'oled',
-      label: 'Midnight OLED',
+      label: 'AMOLED Black',
       isDark: true,
       swatchBg: '#000000',
-      swatchSurface: '#0d1017',
+      swatchSurface: '#000000',
       swatchFg: '#e5e7eb',
       swatchAccent: '#7dd3fc',
       vars: {
         '--wf-bg': '#000000',
-        '--wf-surface': '#0d1017',
-        '--wf-surface-alt': '#151a24',
+        '--wf-surface': '#000000',
+        '--wf-surface-alt': '#0a0a0a',
         '--wf-fg': '#e5e7eb',
         '--wf-fg-muted': '#9ca3af',
         '--wf-heading': '#ffffff',
         '--wf-accent': '#7dd3fc',
         '--wf-accent-hover': '#bae6fd',
         '--wf-accent-soft': 'rgba(125, 211, 252, 0.14)',
-        '--wf-border': '#1f2633',
-        '--wf-shadow': '0 6px 24px rgba(0, 0, 0, 0.6)',
-        '--wf-code-bg': '#11151e',
-        '--wf-quote-bg': '#0a0d13'
+        '--wf-border': '#222222',
+        '--wf-shadow': 'none',
+        '--wf-code-bg': '#080808',
+        '--wf-quote-bg': '#000000'
       }
     }
   });
@@ -203,9 +203,10 @@
     const validFonts = Object.keys(FONT_PRESETS);
     const validWidths = Object.keys(WIDTH_PRESETS);
 
+    const rawTheme = src.theme === 'amoled' ? 'oled' : src.theme;
     return {
       enabled: typeof src.enabled === 'boolean' ? src.enabled : DEFAULT_SETTINGS.enabled,
-      theme: validThemes.includes(src.theme) ? src.theme : DEFAULT_SETTINGS.theme,
+      theme: validThemes.includes(rawTheme) ? rawTheme : DEFAULT_SETTINGS.theme,
       fontFamily: validFonts.includes(src.fontFamily) ? src.fontFamily : DEFAULT_SETTINGS.fontFamily,
       fontSize: Math.round(clamp(src.fontSize, 14, 24, DEFAULT_SETTINGS.fontSize)),
       lineHeight: Math.round(clamp(src.lineHeight, 1.35, 2.1, DEFAULT_SETTINGS.lineHeight) * 100) / 100,
