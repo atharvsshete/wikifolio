@@ -1,0 +1,1079 @@
+/* ==========================================================================
+   WikiFolio — Editorial Reading Experience for Wikipedia
+   100% local, zero external requests, scoped to html.wf-active for instant toggle.
+   ========================================================================== */
+
+html.wf-active {
+  --wf-ui-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--wf-bg, #ffffff) !important;
+  color: var(--wf-fg, #1e293b) !important;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+html.wf-active body {
+  background-color: var(--wf-bg) !important;
+  color: var(--wf-fg) !important;
+  font-family: var(--wf-font-body) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --------------------------------------------------------------------------
+   Top Header (Vector 2022 & Vector Legacy)
+   -------------------------------------------------------------------------- */
+html.wf-active .vector-header-container,
+html.wf-active header.mw-header,
+html.wf-active #mw-head {
+  background-color: var(--wf-bg) !important;
+  border-bottom: 1px solid var(--wf-border) !important;
+  color: var(--wf-fg) !important;
+  box-shadow: none !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 90 !important;
+}
+
+html.wf-active .vector-header-container {
+  padding: 0 24px !important;
+}
+
+html.wf-active .vector-header {
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+  min-height: 54px !important;
+  background: transparent !important;
+}
+
+html.wf-active .vector-header a,
+html.wf-active #mw-head a,
+html.wf-active .mw-logo-wordmark,
+html.wf-active .mw-logo-tagline {
+  color: var(--wf-fg) !important;
+}
+
+/* Keep search usable and styled cleanly in both light & dark themes */
+html.wf-active .vector-search-box input[type="search"],
+html.wf-active .cdx-text-input__input,
+html.wf-active #searchInput {
+  background-color: var(--wf-surface) !important;
+  color: var(--wf-fg) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+html.wf-active .vector-search-box input[type="search"]::placeholder,
+html.wf-active .cdx-text-input__input::placeholder,
+html.wf-active #searchInput::placeholder {
+  color: var(--wf-fg-muted) !important;
+}
+
+html.wf-active .vector-search-box .cdx-button,
+html.wf-active .cdx-search-input__end-button,
+html.wf-active #searchButton {
+  background-color: var(--wf-surface-alt) !important;
+  color: var(--wf-fg) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-radius: 999px !important;
+}
+
+/* Vector Legacy header cleanup */
+html.wf-active #mw-page-base,
+html.wf-active #mw-head-base {
+  display: none !important;
+}
+
+html.wf-active #mw-head {
+  position: relative !important;
+  height: auto !important;
+  padding: 10px 24px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+html.wf-active #mw-head #left-navigation,
+html.wf-active #mw-head #right-navigation,
+html.wf-active #mw-head #p-personal {
+  position: static !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Layout Shell — Vector 2022 & Vector Legacy
+   -------------------------------------------------------------------------- */
+html.wf-active .mw-page-container {
+  background-color: var(--wf-bg) !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+html.wf-active .mw-page-container-inner {
+  display: block !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  grid-template-columns: none !important;
+}
+
+/* Hide redundant default Wikipedia sidebars when WikiFolio is active */
+html.wf-active .vector-column-start,
+html.wf-active .vector-column-end,
+html.wf-active #vector-toc-pinned-container,
+html.wf-active #vector-appearance-pinned-container,
+html.wf-active #mw-panel,
+html.wf-active .vector-sticky-header {
+  display: none !important;
+}
+
+/* Hide inline legacy #toc when WikiFolio sticky ToC is active */
+html.wf-active.wf-show-toc.wf-has-toc #toc,
+html.wf-active.wf-show-toc.wf-has-toc .toc {
+  display: none !important;
+}
+
+/* Centered editorial reading column */
+html.wf-active .mw-content-container,
+html.wf-active #content.mw-body {
+  background-color: var(--wf-bg) !important;
+  color: var(--wf-fg) !important;
+  border: 0 !important;
+  max-width: calc(var(--wf-width) + 64px) !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 36px 32px 96px !important;
+  box-sizing: border-box !important;
+}
+
+/* Avoid double padding when both .mw-content-container and #content exist in Vector 2022 */
+html.wf-active .mw-content-container #content.mw-body {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Reserve left space for sticky ToC on desktop */
+@media (min-width: 1100px) {
+  html.wf-active.wf-show-toc.wf-has-toc .mw-page-container,
+  html.wf-active.wf-show-toc.wf-has-toc body > #content.mw-body {
+    padding-left: calc(var(--wf-toc-width) + 36px) !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Article Header & Typography
+   -------------------------------------------------------------------------- */
+html.wf-active .mw-body-header,
+html.wf-active .vector-page-titlebar {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--wf-border) !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 18px !important;
+  background: transparent !important;
+}
+
+html.wf-active #firstHeading,
+html.wf-active .mw-first-heading {
+  font-family: var(--wf-font-heading) !important;
+  font-size: clamp(2rem, 3.4vw, 2.75rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--wf-heading) !important;
+  border-bottom: none !important;
+  margin: 0 0 6px 0 !important;
+  padding: 0 !important;
+}
+
+html.wf-active #siteSub {
+  display: block !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 13px !important;
+  color: var(--wf-fg-muted) !important;
+  margin-bottom: 20px !important;
+  letter-spacing: 0.01em;
+}
+
+html.wf-active .vector-page-toolbar,
+html.wf-active .vector-page-toolbar-container {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--wf-border) !important;
+  margin-bottom: 22px !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 13px !important;
+}
+
+html.wf-active .vector-page-toolbar a {
+  color: var(--wf-fg-muted) !important;
+}
+
+html.wf-active .vector-page-toolbar a:hover {
+  color: var(--wf-accent) !important;
+}
+
+/* Body prose */
+html.wf-active #bodyContent,
+html.wf-active #mw-content-text,
+html.wf-active .mw-parser-output {
+  font-family: var(--wf-font-body) !important;
+  font-size: var(--wf-font-size) !important;
+  line-height: var(--wf-line-height) !important;
+  color: var(--wf-fg) !important;
+  overflow-wrap: break-word;
+}
+
+html.wf-active .mw-parser-output p {
+  margin: 0 0 1.15em 0 !important;
+  color: var(--wf-fg) !important;
+}
+
+html.wf-active .mw-parser-output ul,
+html.wf-active .mw-parser-output ol {
+  margin: 0.5em 0 1.25em 1.5em !important;
+  padding: 0 !important;
+}
+
+html.wf-active .mw-parser-output li {
+  margin-bottom: 0.4em !important;
+}
+
+/* Links */
+html.wf-active #mw-content-text a,
+html.wf-active #bodyContent a {
+  color: var(--wf-accent) !important;
+  text-decoration: underline !important;
+  text-decoration-color: color-mix(in srgb, var(--wf-accent) 32%, transparent) !important;
+  text-underline-offset: 0.18em !important;
+  text-decoration-thickness: 1px !important;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+html.wf-active #mw-content-text a:hover,
+html.wf-active #bodyContent a:hover {
+  color: var(--wf-accent-hover) !important;
+  text-decoration-color: currentColor !important;
+}
+
+html.wf-active #mw-content-text a.new {
+  color: #dc2626 !important;
+}
+
+html.wf-active.wf-dark #mw-content-text a.new {
+  color: #f87171 !important;
+}
+
+/* Headings */
+html.wf-active .mw-parser-output h2,
+html.wf-active .mw-parser-output .mw-heading2 {
+  font-family: var(--wf-font-heading) !important;
+  font-size: 1.55em !important;
+  font-weight: 700 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--wf-heading) !important;
+  border-bottom: 1px solid var(--wf-border) !important;
+  padding-bottom: 0.35em !important;
+  margin-top: 2.1em !important;
+  margin-bottom: 0.85em !important;
+  scroll-margin-top: 76px !important;
+}
+
+html.wf-active .mw-parser-output .mw-heading2 h2 {
+  border-bottom: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+}
+
+html.wf-active .mw-parser-output h3,
+html.wf-active .mw-parser-output .mw-heading3 {
+  font-family: var(--wf-font-heading) !important;
+  font-size: 1.24em !important;
+  font-weight: 650 !important;
+  line-height: 1.35 !important;
+  color: var(--wf-heading) !important;
+  margin-top: 1.7em !important;
+  margin-bottom: 0.6em !important;
+  border-bottom: none !important;
+  scroll-margin-top: 76px !important;
+}
+
+html.wf-active .mw-parser-output .mw-heading3 h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+}
+
+html.wf-active .mw-parser-output h4,
+html.wf-active .mw-parser-output .mw-heading4 {
+  font-family: var(--wf-font-heading) !important;
+  font-size: 1.06em !important;
+  font-weight: 650 !important;
+  color: var(--wf-heading) !important;
+  margin-top: 1.4em !important;
+  margin-bottom: 0.5em !important;
+  scroll-margin-top: 76px !important;
+}
+
+html.wf-active .mw-editsection {
+  font-family: var(--wf-ui-font) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  margin-left: 10px !important;
+  color: var(--wf-fg-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Card-styled Infoboxes
+   -------------------------------------------------------------------------- */
+html.wf-active .infobox,
+html.wf-active table.infobox {
+  float: right !important;
+  clear: right !important;
+  width: 296px !important;
+  max-width: 44% !important;
+  margin: 0.25rem 0 1.5rem 1.75rem !important;
+  padding: 0 !important;
+  background-color: var(--wf-surface) !important;
+  color: var(--wf-fg) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-radius: var(--wf-radius) !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden !important;
+  box-shadow: var(--wf-shadow) !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 13.5px !important;
+  line-height: 1.48 !important;
+}
+
+html.wf-active .infobox th,
+html.wf-active .infobox td {
+  padding: 8px 12px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--wf-border) !important;
+  vertical-align: top !important;
+  color: var(--wf-fg) !important;
+  background-color: transparent !important;
+}
+
+html.wf-active .infobox tr:last-child th,
+html.wf-active .infobox tr:last-child td {
+  border-bottom: none !important;
+}
+
+html.wf-active .infobox .infobox-title,
+html.wf-active .infobox .infobox-above,
+html.wf-active .infobox caption {
+  background-color: var(--wf-surface-alt) !important;
+  color: var(--wf-heading) !important;
+  font-family: var(--wf-font-heading) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  padding: 12px 14px !important;
+  text-align: center !important;
+  border-bottom: 1px solid var(--wf-border) !important;
+}
+
+html.wf-active .infobox caption {
+  border: 1px solid var(--wf-border) !important;
+  border-bottom: none !important;
+  border-radius: var(--wf-radius) var(--wf-radius) 0 0 !important;
+}
+
+html.wf-active .infobox .infobox-header {
+  background-color: var(--wf-surface-alt) !important;
+  color: var(--wf-heading) !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+
+html.wf-active .infobox .infobox-label {
+  color: var(--wf-fg-muted) !important;
+  font-weight: 600 !important;
+  width: 38% !important;
+}
+
+html.wf-active .infobox img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 8px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Polished Wikitables (with horizontal scroll wrapper for narrow viewports)
+   -------------------------------------------------------------------------- */
+html.wf-active .wf-table-scroll {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.4em 0 !important;
+  border-radius: var(--wf-radius) !important;
+  border: 1px solid var(--wf-border) !important;
+  background-color: var(--wf-surface) !important;
+}
+
+html.wf-active .wf-table-scroll > table.wikitable {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+html.wf-active table.wikitable {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background-color: var(--wf-surface) !important;
+  color: var(--wf-fg) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-radius: var(--wf-radius) !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  margin: 1.4em 0 !important;
+}
+
+html.wf-active table.wikitable th {
+  background-color: var(--wf-surface-alt) !important;
+  color: var(--wf-heading) !important;
+  font-weight: 650 !important;
+  text-align: left !important;
+  padding: 10px 14px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--wf-border) !important;
+}
+
+html.wf-active table.wikitable td {
+  background-color: transparent !important;
+  color: var(--wf-fg) !important;
+  padding: 10px 14px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--wf-border) !important;
+}
+
+html.wf-active table.wikitable tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--wf-surface-alt) 45%, transparent) !important;
+}
+
+html.wf-active table.wikitable tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Blockquotes, Figures, Code, Hatnotes, Math, References, Navboxes
+   -------------------------------------------------------------------------- */
+html.wf-active .mw-parser-output blockquote,
+html.wf-active .mw-parser-output .quotebox {
+  margin: 1.5em 0 !important;
+  padding: 16px 22px !important;
+  background-color: var(--wf-quote-bg) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-left: 4px solid var(--wf-accent) !important;
+  border-radius: 0 var(--wf-radius) var(--wf-radius) 0 !important;
+  color: var(--wf-fg) !important;
+  font-style: italic !important;
+}
+
+html.wf-active .mw-parser-output blockquote p:last-child {
+  margin-bottom: 0 !important;
+}
+
+html.wf-active .mw-parser-output figure,
+html.wf-active .mw-parser-output .thumb {
+  background-color: var(--wf-surface) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-radius: var(--wf-radius) !important;
+  padding: 10px !important;
+  margin: 1.25em 0 1.25em 1.5em !important;
+  box-shadow: var(--wf-shadow) !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html.wf-active .mw-parser-output figure.mw-halign-left,
+html.wf-active .mw-parser-output .tleft {
+  margin: 1.25em 1.5em 1.25em 0 !important;
+}
+
+html.wf-active .mw-parser-output .thumbinner {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  width: auto !important;
+}
+
+html.wf-active .mw-parser-output figure img,
+html.wf-active .mw-parser-output .thumb img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 8px !important;
+  display: block;
+}
+
+html.wf-active .mw-parser-output figcaption,
+html.wf-active .mw-parser-output .thumbcaption {
+  font-family: var(--wf-ui-font) !important;
+  font-size: 13px !important;
+  line-height: 1.48 !important;
+  color: var(--wf-fg-muted) !important;
+  padding: 8px 4px 2px !important;
+}
+
+html.wf-active .mw-parser-output code,
+html.wf-active .mw-parser-output pre {
+  background-color: var(--wf-code-bg) !important;
+  color: var(--wf-fg) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-radius: 6px !important;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace !important;
+}
+
+html.wf-active .mw-parser-output code {
+  padding: 0.12em 0.4em !important;
+  font-size: 0.88em !important;
+}
+
+html.wf-active .mw-parser-output pre {
+  padding: 14px 16px !important;
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  font-size: 0.86em !important;
+  line-height: 1.55 !important;
+}
+
+html.wf-active .hatnote {
+  background-color: var(--wf-surface) !important;
+  border-left: 3px solid var(--wf-border) !important;
+  border-radius: 6px !important;
+  padding: 8px 14px !important;
+  margin: 0.8em 0 1.2em !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 13.5px !important;
+  color: var(--wf-fg-muted) !important;
+}
+
+/* Citations & References */
+html.wf-active sup.reference {
+  font-family: var(--wf-ui-font) !important;
+  font-size: 0.72em !important;
+  line-height: 1 !important;
+}
+
+html.wf-active .reflist,
+html.wf-active .mw-references-wrap {
+  background-color: var(--wf-surface) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-radius: var(--wf-radius) !important;
+  padding: 16px 20px !important;
+  margin-top: 1em !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: var(--wf-fg-muted) !important;
+}
+
+html.wf-active .reflist ol.references,
+html.wf-active .mw-references-wrap ol.references {
+  margin: 0 0 0 1.4em !important;
+}
+
+/* Navboxes & Category links */
+html.wf-active .navbox,
+html.wf-active .navbox-inner,
+html.wf-active .catlinks {
+  background-color: var(--wf-surface) !important;
+  color: var(--wf-fg) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-radius: var(--wf-radius) !important;
+  margin-top: 1.5em !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 13.5px !important;
+  overflow-x: auto !important;
+}
+
+html.wf-active .navbox th,
+html.wf-active .navbox-title,
+html.wf-active .navbox-group {
+  background-color: var(--wf-surface-alt) !important;
+  color: var(--wf-heading) !important;
+  border-color: var(--wf-border) !important;
+}
+
+html.wf-active .navbox td,
+html.wf-active .navbox-list {
+  background-color: transparent !important;
+  color: var(--wf-fg) !important;
+  border-color: var(--wf-border) !important;
+}
+
+html.wf-active .catlinks {
+  padding: 12px 16px !important;
+}
+
+html.wf-active .ambox,
+html.wf-active .mbox-small {
+  background-color: var(--wf-surface) !important;
+  color: var(--wf-fg) !important;
+  border: 1px solid var(--wf-border) !important;
+  border-left: 4px solid var(--wf-accent) !important;
+  border-radius: 8px !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 13.5px !important;
+  margin: 0 0 1.2em 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Dark theme adjustments for math formulas & SVGs */
+html.wf-active.wf-dark .mwe-math-fallback-image-inline,
+html.wf-active.wf-dark .mwe-math-fallback-image-display,
+html.wf-active.wf-dark .mwe-math-element img,
+html.wf-active.wf-dark img.wf-invert-dark {
+  filter: invert(0.92) hue-rotate(180deg) !important;
+}
+
+html.wf-active.wf-dark .mwe-math-element math,
+html.wf-active.wf-dark .mwe-math-element svg {
+  color: var(--wf-fg) !important;
+}
+
+html.wf-active.wf-dark .mw-parser-output [style*="background-color: white"],
+html.wf-active.wf-dark .mw-parser-output [style*="background-color:#fff"],
+html.wf-active.wf-dark .mw-parser-output [style*="background:#fff"],
+html.wf-active.wf-dark .mw-parser-output [style*="background: #f8f9fa"],
+html.wf-active.wf-dark .mw-parser-output [style*="background-color: #f8f9fa"],
+html.wf-active.wf-dark .mw-parser-output [style*="background:#f8f9fa"] {
+  background-color: var(--wf-surface) !important;
+  color: var(--wf-fg) !important;
+}
+
+html.wf-active .mw-footer-container,
+html.wf-active #footer {
+  background-color: var(--wf-bg) !important;
+  color: var(--wf-fg-muted) !important;
+  border-top: 1px solid var(--wf-border) !important;
+  max-width: calc(var(--wf-width) + 64px) !important;
+  margin: 0 auto !important;
+  padding: 24px 32px 48px !important;
+  font-family: var(--wf-ui-font) !important;
+  font-size: 13px !important;
+}
+
+html.wf-active .mw-footer-container a,
+html.wf-active #footer a {
+  color: var(--wf-fg-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Quiet Chrome Mode
+   -------------------------------------------------------------------------- */
+html.wf-active.wf-quiet-chrome #siteNotice,
+html.wf-active.wf-quiet-chrome .cn-fundraising,
+html.wf-active.wf-quiet-chrome .centralNotice,
+html.wf-active.wf-quiet-chrome .ambox,
+html.wf-active.wf-quiet-chrome .mbox-small,
+html.wf-active.wf-quiet-chrome .mw-indicators,
+html.wf-active.wf-quiet-chrome .mw-jump-link,
+html.wf-active.wf-quiet-chrome .vector-page-toolbar-container {
+  display: none !important;
+}
+
+html.wf-active.wf-quiet-chrome .mw-editsection {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 140ms ease !important;
+}
+
+html.wf-active.wf-quiet-chrome h1:hover .mw-editsection,
+html.wf-active.wf-quiet-chrome h2:hover .mw-editsection,
+html.wf-active.wf-quiet-chrome h3:hover .mw-editsection,
+html.wf-active.wf-quiet-chrome h4:hover .mw-editsection,
+html.wf-active.wf-quiet-chrome .mw-heading:hover .mw-editsection,
+html.wf-active.wf-quiet-chrome .mw-editsection:focus-within {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* --------------------------------------------------------------------------
+   WikiFolio Sticky Left Table of Contents (#wf-toc-sidebar)
+   -------------------------------------------------------------------------- */
+#wf-toc-sidebar,
+#wf-toc-mobile-btn,
+#wf-toc-backdrop,
+#wf-floating-trigger,
+#wf-quick-panel {
+  display: none;
+}
+
+html.wf-active.wf-show-toc.wf-has-toc #wf-toc-sidebar {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 76px;
+  left: 20px;
+  width: var(--wf-toc-width);
+  max-height: calc(100vh - 104px);
+  background-color: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--wf-radius);
+  box-shadow: var(--wf-shadow);
+  z-index: 95;
+  font-family: var(--wf-ui-font);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#wf-toc-sidebar .wf-toc-progress {
+  height: 3px;
+  width: 100%;
+  background: var(--wf-border);
+  flex-shrink: 0;
+}
+
+#wf-toc-sidebar .wf-toc-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--wf-accent);
+  transition: width 100ms linear;
+}
+
+#wf-toc-sidebar .wf-toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 8px;
+  border-bottom: 1px solid var(--wf-border);
+  flex-shrink: 0;
+}
+
+#wf-toc-sidebar .wf-toc-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wf-fg-muted);
+}
+
+#wf-toc-sidebar .wf-toc-close {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--wf-fg-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+#wf-toc-sidebar .wf-toc-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 8px 8px 12px !important;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#wf-toc-sidebar .wf-toc-item {
+  margin: 1px 0 !important;
+  padding: 0 !important;
+}
+
+#wf-toc-sidebar .wf-toc-link {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--wf-fg-muted) !important;
+  text-decoration: none !important;
+  font-size: 13px;
+  line-height: 1.38;
+  transition: background-color 120ms ease, color 120ms ease;
+  border-left: 2px solid transparent;
+}
+
+#wf-toc-sidebar .wf-toc-link:hover {
+  background-color: var(--wf-surface-alt);
+  color: var(--wf-heading) !important;
+}
+
+#wf-toc-sidebar .wf-toc-item.wf-toc-level-3 .wf-toc-link {
+  padding-left: 22px;
+  font-size: 12.5px;
+}
+
+#wf-toc-sidebar .wf-toc-item.wf-toc-level-4 .wf-toc-link {
+  padding-left: 34px;
+  font-size: 12px;
+}
+
+#wf-toc-sidebar .wf-toc-link.wf-toc-active {
+  background-color: var(--wf-accent-soft);
+  color: var(--wf-accent) !important;
+  font-weight: 600;
+  border-left-color: var(--wf-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Aa Trigger & Quick Panel
+   -------------------------------------------------------------------------- */
+html.wf-active.wf-floating-trigger #wf-floating-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background-color: var(--wf-surface);
+  color: var(--wf-heading);
+  border: 1px solid var(--wf-border);
+  box-shadow: var(--wf-shadow);
+  font-family: var(--wf-font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 120;
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+html.wf-active.wf-floating-trigger #wf-floating-trigger:hover {
+  transform: translateY(-2px);
+  border-color: var(--wf-accent);
+  color: var(--wf-accent);
+}
+
+html.wf-active #wf-quick-panel.wf-open {
+  display: block;
+  position: fixed;
+  right: 20px;
+  bottom: 74px;
+  width: 296px;
+  max-width: calc(100vw - 32px);
+  background-color: var(--wf-surface);
+  color: var(--wf-fg);
+  border: 1px solid var(--wf-border);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+  padding: 14px 16px;
+  z-index: 125;
+  font-family: var(--wf-ui-font);
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+#wf-quick-panel .wf-qp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--wf-border);
+}
+
+#wf-quick-panel .wf-qp-brand {
+  font-weight: 700;
+  color: var(--wf-heading);
+  font-size: 13.5px;
+}
+
+#wf-quick-panel .wf-qp-section {
+  margin-bottom: 12px;
+}
+
+#wf-quick-panel .wf-qp-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wf-fg-muted);
+  margin-bottom: 6px;
+}
+
+#wf-quick-panel .wf-qp-themes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+#wf-quick-panel .wf-qp-chip {
+  background: var(--wf-bg);
+  color: var(--wf-fg);
+  border: 1px solid var(--wf-border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: var(--wf-ui-font);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+#wf-quick-panel .wf-qp-chip.wf-selected {
+  border-color: var(--wf-accent);
+  background: var(--wf-accent-soft);
+  color: var(--wf-accent);
+  font-weight: 600;
+}
+
+#wf-quick-panel .wf-qp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#wf-quick-panel .wf-qp-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+#wf-quick-panel .wf-qp-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--wf-border);
+}
+
+#wf-quick-panel .wf-qp-btn {
+  flex: 1;
+  background: var(--wf-surface-alt);
+  color: var(--wf-heading);
+  border: 1px solid var(--wf-border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--wf-ui-font);
+}
+
+#wf-quick-panel .wf-qp-btn:hover {
+  border-color: var(--wf-accent);
+  color: var(--wf-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive / Narrow Viewports (< 1100px & Mobile <= 720px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1099px) {
+  html.wf-active.wf-show-toc.wf-has-toc #wf-toc-sidebar {
+    transform: translateX(-115%);
+    transition: transform 200ms ease;
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+    max-height: calc(100vh - 24px);
+    width: min(290px, calc(100vw - 32px));
+    z-index: 140;
+  }
+
+  html.wf-active.wf-show-toc.wf-has-toc #wf-toc-sidebar.wf-toc-drawer-open {
+    transform: translateX(0);
+  }
+
+  html.wf-active.wf-show-toc.wf-has-toc #wf-toc-sidebar .wf-toc-close {
+    display: inline-block;
+  }
+
+  html.wf-active.wf-show-toc.wf-has-toc #wf-toc-mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background-color: var(--wf-surface);
+    color: var(--wf-heading);
+    border: 1px solid var(--wf-border);
+    box-shadow: var(--wf-shadow);
+    font-family: var(--wf-ui-font);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 120;
+  }
+
+  html.wf-active.wf-toc-drawer-active #wf-toc-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 135;
+  }
+}
+
+@media (max-width: 720px) {
+  html.wf-active .vector-header-container {
+    padding: 0 14px !important;
+  }
+
+  html.wf-active .mw-logo-tagline {
+    display: none !important;
+  }
+
+  html.wf-active .vector-search-box input[type="search"],
+  html.wf-active .cdx-text-input__input,
+  html.wf-active #searchInput {
+    width: 155px !important;
+  }
+
+  html.wf-active .mw-content-container,
+  html.wf-active #content.mw-body {
+    padding: 20px 16px 88px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  html.wf-active .mw-content-container #content.mw-body {
+    padding: 0 !important;
+  }
+
+  html.wf-active .infobox,
+  html.wf-active table.infobox {
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 1.2em 0 !important;
+    display: table !important;
+    table-layout: fixed !important;
+  }
+
+  html.wf-active .mw-parser-output figure,
+  html.wf-active .mw-parser-output .thumb {
+    float: none !important;
+    margin: 1.2em 0 !important;
+    width: 100% !important;
+  }
+
+  html.wf-active .mw-parser-output img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}

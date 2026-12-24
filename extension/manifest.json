@@ -1,0 +1,46 @@
+{
+  "manifest_version": 2,
+  "name": "WikiFolio",
+  "version": "1.0.0",
+  "description": "Clean, private, 100% local editorial reading experience and custom CSS studio for Wikipedia.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "wikifolio@local.extension",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "https://*.wikipedia.org/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_icon": {
+      "32": "icons/icon.svg",
+      "48": "icons/icon.svg"
+    },
+    "default_title": "WikiFolio — Reading & Style Controls",
+    "default_popup": "popup/popup.html"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.wikipedia.org/*"],
+      "css": ["content/wikifolio.css"],
+      "js": ["shared/settings.js", "content/content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

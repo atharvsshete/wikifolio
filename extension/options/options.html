@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WikiFolio — Custom CSS Studio</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="studio">
+    <header class="studio-header">
+      <div class="studio-brand">
+        <img src="../icons/icon.svg" alt="" width="36" height="36" class="studio-logo">
+        <div>
+          <h1>WikiFolio Custom CSS Studio</h1>
+          <p>Live-styled locally on Wikipedia · Zero external requests · Saved in browser.storage.local</p>
+        </div>
+      </div>
+      <div class="studio-header-actions">
+        <span class="badge" id="sync-badge">Live preview ready</span>
+        <button type="button" class="btn btn-secondary" id="btn-import">Import .css</button>
+        <input type="file" id="file-import" accept=".css,text/css,text/plain" hidden>
+        <button type="button" class="btn btn-secondary" id="btn-export">Export .css</button>
+        <button type="button" class="btn btn-danger" id="btn-reset-css">Reset CSS</button>
+        <button type="button" class="btn btn-primary" id="btn-save">Save Changes</button>
+      </div>
+    </header>
+
+    <div class="studio-grid">
+      <section class="editor-panel">
+        <div class="panel-bar">
+          <span class="panel-title">User Stylesheet (<code>wikifolio-custom.css</code>)</span>
+          <span class="panel-meta" id="char-count">0 chars</span>
+        </div>
+        <textarea
+          id="css-editor"
+          class="code-editor"
+          spellcheck="false"
+          placeholder="/* Override any WikiFolio CSS variable or Wikipedia selector */
+html.wf-active {
+  --wf-accent: #7c3aed;
+  --wf-width: 820px;
+}
+
+/* Example: subtle drop cap on the first paragraph */
+html.wf-active .mw-parser-output > p:first-of-type::first-letter {
+  font-size: 2.8em;
+  font-weight: 700;
+  float: left;
+  line-height: 0.9;
+  padding-right: 8px;
+}"
+          aria-label="Custom CSS Editor"
+        ></textarea>
+        <div class="editor-footer">
+          <label class="live-toggle">
+            <input type="checkbox" id="toggle-live-preview" checked>
+            <span>Live preview on open Wikipedia tabs as you type</span>
+          </label>
+          <button type="button" class="btn-link" id="btn-reset-all">Reset all WikiFolio settings to defaults</button>
+        </div>
+      </section>
+
+      <aside class="reference-panel">
+        <div class="ref-card">
+          <h2>CSS Custom Properties</h2>
+          <p class="ref-desc">Click any variable to insert it at your cursor.</p>
+          <div class="var-list" id="var-list"></div>
+        </div>
+
+        <div class="ref-card">
+          <h2>Starter Snippets</h2>
+          <p class="ref-desc">Click to append a ready-to-use tweak.</p>
+          <div class="snippet-list" id="snippet-list"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

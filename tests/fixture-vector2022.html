@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html class="client-js vector-feature-language-in-header-enabled" lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum mechanics - Wikipedia</title>
+  <style>
+    /* Baseline Vector 2022 styles (visible when WikiFolio is disabled) */
+    body { margin: 0; font-family: sans-serif; background: #ffffff; color: #202122; font-size: 14px; line-height: 1.6; }
+    .vector-header-container { background: #ffffff; border-bottom: 1px solid #eaecf0; padding: 8px 24px; }
+    .vector-header { display: flex; align-items: center; justify-content: space-between; max-width: 1440px; margin: 0 auto; gap: 16px; }
+    .mw-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #000; font-weight: 700; font-size: 16px; }
+    .vector-search-box form { display: flex; gap: 6px; }
+    .vector-search-box input { padding: 6px 10px; border: 1px solid #a2a9b1; width: 240px; }
+    .mw-page-container { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+    .mw-page-container-inner { display: grid; grid-template-columns: 220px minmax(0, 1fr) 200px; gap: 24px; }
+    .vector-column-start, .vector-column-end { padding-top: 24px; font-size: 13px; }
+    .mw-content-container { padding-top: 18px; }
+    .mw-first-heading { font-family: Georgia, serif; font-size: 28px; border-bottom: 1px solid #a2a9b1; padding-bottom: 4px; margin: 0 0 8px; }
+    #siteNotice { background: #eaf3ff; border: 1px solid #36c; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
+    .ambox { background: #fbfbfb; border: 1px solid #a2a9b1; border-left: 10px solid #f28500; padding: 10px 14px; margin: 12px 0; }
+    .infobox { float: right; width: 280px; margin: 0 0 16px 18px; border: 1px solid #a2a9b1; background: #f8f9fa; font-size: 12.5px; border-collapse: collapse; }
+    .infobox th, .infobox td { padding: 5px 8px; border-bottom: 1px solid #eaecf0; }
+    .wikitable { border-collapse: collapse; border: 1px solid #a2a9b1; background: #f8f9fa; margin: 16px 0; }
+    .wikitable th, .wikitable td { border: 1px solid #a2a9b1; padding: 6px 10px; }
+    .wikitable th { background: #eaecf0; }
+    .mw-editsection { font-size: 12px; font-weight: normal; margin-left: 8px; }
+    .reflist { font-size: 12.5px; }
+    .navbox { width: 100%; border: 1px solid #a2a9b1; background: #fdfdfd; margin-top: 20px; border-collapse: collapse; font-size: 12.5px; }
+    .navbox th, .navbox td { border: 1px solid #eaecf0; padding: 6px 10px; }
+    .catlinks { border: 1px solid #a2a9b1; background: #f8f9fa; padding: 8px 12px; margin-top: 16px; font-size: 13px; }
+    .vector-page-toolbar-container { display: flex; justify-content: space-between; border-bottom: 1px solid #eaecf0; padding: 6px 0; margin-bottom: 12px; font-size: 13px; }
+    .vector-page-toolbar a { margin-right: 12px; color: #36c; text-decoration: none; }
+    figure { float: right; margin: 0 0 14px 16px; border: 1px solid #c8ccd1; background: #f8f9fa; padding: 6px; width: 240px; }
+  </style>
+</head>
+<body class="skin-vector skin-vector-2022 mw-editable">
+  <div class="vector-header-container">
+    <header class="vector-header mw-header">
+      <div class="vector-header-start">
+        <a href="/wiki/Main_Page" class="mw-logo">
+          <span class="mw-logo-wordmark">WIKIPEDIA</span>
+          <span class="mw-logo-tagline" style="font-weight:400;font-size:12px;">The Free Encyclopedia</span>
+        </a>
+      </div>
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form id="searchform" action="/w/index.php">
+            <input id="searchInput" class="cdx-text-input__input" type="search" name="search" placeholder="Search Wikipedia" aria-label="Search Wikipedia">
+            <button id="searchButton" class="cdx-button" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <div class="vector-column-start">
+        <div id="vector-toc-pinned-container">
+          <nav id="vector-toc" aria-label="Wikipedia default contents">
+            <div><strong>Contents</strong></div>
+            <ul>
+              <li><a href="#Overview_and_fundamental_concepts">Overview and fundamental concepts</a></li>
+              <li><a href="#Mathematical_formulation">Mathematical formulation</a></li>
+              <li><a href="#History">History</a></li>
+              <li><a href="#Applications">Applications</a></li>
+              <li><a href="#References">References</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="mw-content-container">
+        <main id="content" class="mw-body">
+          <div id="siteNotice" class="cn-fundraising">
+            <strong>Wikimedia Fundraising Banner:</strong> If everyone reading this right now gave $2.75, our fundraiser would be done within an hour.
+          </div>
+
+          <header class="mw-body-header vector-page-titlebar">
+            <h1 id="firstHeading" class="firstHeading mw-first-heading">Quantum mechanics</h1>
+            <div class="mw-indicators">
+              <span class="mw-indicator">★ Featured article</span>
+            </div>
+          </header>
+
+          <div class="vector-page-toolbar-container">
+            <div class="vector-page-toolbar">
+              <a href="#article">Article</a>
+              <a href="#talk">Talk</a>
+            </div>
+            <div class="vector-page-toolbar">
+              <a href="#read">Read</a>
+              <a href="#edit">Edit</a>
+              <a href="#history">View history</a>
+            </div>
+          </div>
+
+          <div id="bodyContent" class="vector-body">
+            <div id="siteSub">From Wikipedia, the free encyclopedia</div>
+
+            <div id="mw-content-text" class="mw-body-content">
+              <div class="mw-parser-output">
+                <div class="hatnote">For other uses, see <a href="#disambig">Quantum (disambiguation)</a>.</div>
+
+                <table class="ambox ambox-content" role="presentation">
+                  <tbody>
+                    <tr>
+                      <td>This article needs additional citations for verification. Please help improve this article by adding citations to reliable sources.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <table class="infobox" style="background:#f8f9fa;">
+                  <caption class="infobox-title">Quantum mechanics</caption>
+                  <tbody>
+                    <tr>
+                      <td colspan="2" style="text-align:center;background:#ffffff;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120" role="img" aria-label="Wavefunction probability density">
+                          <rect width="240" height="120" rx="8" fill="#1e293b"/>
+                          <path d="M16 96 Q 60 12, 120 60 T 224 32" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                          <path d="M16 96 Q 60 12, 120 60 T 224 32 L 224 104 L 16 104 Z" fill="#38bdf8" fill-opacity="0.18"/>
+                          <circle cx="120" cy="60" r="5" fill="#f8fafc"/>
+                        </svg>
+                        <div style="font-size:12px;margin-top:4px;">Probability density of a quantum wave packet</div>
+                      </td>
+                    </tr>
+                    <tr><th colspan="2" class="infobox-header">Key Foundations</th></tr>
+                    <tr><th class="infobox-label">Founders</th><td>Max Planck, Niels Bohr, Werner Heisenberg, Erwin Schrödinger, Paul Dirac</td></tr>
+                    <tr><th class="infobox-label">Core Equation</th><td>Schrödinger equation (1925)</td></tr>
+                    <tr><th class="infobox-label">Scale</th><td>Atomic &amp; subatomic (≤ 10<sup>−9</sup> m)</td></tr>
+                    <tr><th class="infobox-label">Key Constant</th><td>Reduced Planck constant ℏ</td></tr>
+                  </tbody>
+                </table>
+
+                <p><strong>Quantum mechanics</strong> is the fundamental physical theory that describes the behavior of matter and of light; its unusual characteristics typically occur at and below the scale of atoms.<sup class="reference"><a href="#cite_note-1">[1]</a></sup> It is the foundation of all <a href="#quantum_physics">quantum physics</a>, which includes quantum chemistry, quantum field theory, quantum technology, and quantum information science.</p>
+
+                <p>Quantum mechanics can describe many systems that <a href="#classical">classical physics</a> cannot. Classical physics can describe many aspects of nature at an ordinary (macroscopic and optical) scale, but is not sufficient for describing them at very small submicroscopic (atomic and subatomic) scales. Classical mechanics can be derived from quantum mechanics as an approximation that is valid at ordinary scales.</p>
+
+                <p>Quantum systems have bound states that are quantized to discrete values of energy, momentum, angular momentum, and other quantities, in contrast to classical systems where these quantities can be measured continuously. Measurements of quantum systems show characteristics of both particles and waves (<a href="#wave-particle">wave–particle duality</a>), and there are limits to how accurately the value of a physical quantity can be predicted prior to its measurement, given a complete set of initial conditions (the <a href="#uncertainty">uncertainty principle</a>).</p>
+
+                <div class="mw-heading mw-heading2">
+                  <h2 id="Overview_and_fundamental_concepts">Overview and fundamental concepts</h2>
+                  <span class="mw-editsection">[<a href="#edit-1">edit</a>]</span>
+                </div>
+
+                <p>Quantum mechanics allows the calculation of properties and behaviour of physical systems. It is typically applied to microscopic systems: molecules, atoms and subatomic particles. It has been demonstrated to hold for complex molecules with thousands of atoms, but its application to human beings raises philosophical problems, such as Wigner's friend, and its application to the universe as a whole remains speculative.</p>
+
+                <blockquote>
+                  <p>"I think I can safely say that nobody understands quantum mechanics."</p>
+                  <p>— Richard Feynman, <em>The Character of Physical Law</em> (1965)</p>
+                </blockquote>
+
+                <p>Predictions of quantum mechanics have been verified experimentally to an extremely high degree of accuracy. For example, the refinement of quantum mechanics for the interaction of light and matter, known as quantum electrodynamics (QED), has been shown to agree with experiment to within 1 part in 10<sup>12</sup> when predicting the magnetic properties of an electron.<sup class="reference"><a href="#cite_note-2">[2]</a></sup></p>
+
+                <div class="mw-heading mw-heading3">
+                  <h3 id="Wave-particle_duality">Wave–particle duality</h3>
+                  <span class="mw-editsection">[<a href="#edit-2">edit</a>]</span>
+                </div>
+
+                <figure class="mw-halign-right">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" width="220" height="110" role="img" aria-label="Double slit interference">
+                    <rect width="220" height="110" rx="6" fill="#0f172a"/>
+                    <rect x="75" y="10" width="8" height="32" fill="#94a3b8"/>
+                    <rect x="75" y="50" width="8" height="12" fill="#94a3b8"/>
+                    <rect x="75" y="70" width="8" height="30" fill="#94a3b8"/>
+                    <circle cx="83" cy="46" r="22" fill="none" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.5"/>
+                    <circle cx="83" cy="66" r="22" fill="none" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.5"/>
+                    <circle cx="83" cy="46" r="44" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+                    <circle cx="83" cy="66" r="44" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+                  </svg>
+                  <figcaption>Interference pattern formed by coherent wave fronts passing through a double-slit barrier.</figcaption>
+                </figure>
+
+                <p>Every quantum entity can be described as either a particle or a wave depending on the experimental arrangement. In the classic double-slit experiment, single electrons fired one at a time toward two closely spaced slits accumulate into an interference pattern on the detector screen, demonstrating wave-like superposition until localized upon detection.</p>
+
+                <p>This duality reflects the inadequacy of classical concepts like "particle" and "wave" to fully describe the behavior of quantum-scale objects. Instead, quantum states are represented as vectors in a complex Hilbert space whose squared amplitudes yield probabilities via the Born rule.</p>
+
+                <div class="mw-heading mw-heading2">
+                  <h2 id="Mathematical_formulation">Mathematical formulation</h2>
+                  <span class="mw-editsection">[<a href="#edit-3">edit</a>]</span>
+                </div>
+
+                <p>In the mathematically rigorous formulation of quantum mechanics, the state of a quantum mechanical system is a vector <code>|ψ⟩</code> belonging to a separable complex Hilbert space. The time evolution of a closed quantum system is governed by the time-dependent Schrödinger equation:</p>
+
+                <div class="mwe-math-element" style="margin: 16px 0; text-align: center;">
+                  <img
+                    class="mwe-math-fallback-image-display"
+                    alt="i hbar d/dt |psi(t)> = H |psi(t)>"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='44' viewBox='0 0 280 44'%3E%3Ctext x='140' y='29' text-anchor='middle' font-family='Georgia, serif' font-size='22' font-style='italic' fill='%23000000'%3Ei%E2%84%8F %E2%88%82/%E2%88%82t |%CF%88(t)%E2%9F%A9 = %C4%A4 |%CF%88(t)%E2%9F%A9%3C/text%3E%3C/svg%3E"
+                  >
+                </div>
+
+                <p>Physical observables correspond to Hermitian (self-adjoint) linear operators acting on the Hilbert space. The possible outcomes of a measurement of an observable are its eigenvalues, and immediately following a projective measurement, the state collapses to the corresponding eigenstate.</p>
+
+                <table class="wikitable">
+                  <thead>
+                    <tr>
+                      <th>Postulate</th>
+                      <th>Mathematical Object</th>
+                      <th>Physical Interpretation</th>
+                      <th>Classical Limit</th>
+                      <th>Primary Contributor</th>
+                      <th>Year</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>State space</td>
+                      <td>Unit vector |ψ⟩ ∈ ℋ</td>
+                      <td>Complete specification of quantum state</td>
+                      <td>Phase space point (q, p)</td>
+                      <td>Paul Dirac / John von Neumann</td>
+                      <td>1930</td>
+                    </tr>
+                    <tr>
+                      <td>Observables</td>
+                      <td>Self-adjoint operator Â</td>
+                      <td>Measurable physical quantities</td>
+                      <td>Smooth phase-space function</td>
+                      <td>Werner Heisenberg</td>
+                      <td>1925</td>
+                    </tr>
+                    <tr>
+                      <td>Measurement</td>
+                      <td>Born rule P(a) = |⟨a|ψ⟩|²</td>
+                      <td>Outcome probability distribution</td>
+                      <td>Deterministic readout</td>
+                      <td>Max Born</td>
+                      <td>1926</td>
+                    </tr>
+                    <tr>
+                      <td>Dynamics</td>
+                      <td>Unitary evolution U(t) = exp(−iĤt/ℏ)</td>
+                      <td>Time evolution of closed systems</td>
+                      <td>Hamilton's equations</td>
+                      <td>Erwin Schrödinger</td>
+                      <td>1926</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="mw-heading mw-heading2">
+                  <h2 id="History">History</h2>
+                  <span class="mw-editsection">[<a href="#edit-4">edit</a>]</span>
+                </div>
+
+                <p>Scientific inquiry into the wave nature of light began in the 17th and 18th centuries, when scientists such as Robert Hooke, Christiaan Huygens and Leonhard Euler proposed a wave theory of light based on experimental observations. In 1803 English polymath Thomas Young described the famous double-slit experiment.</p>
+
+                <p>In 1900, Max Planck introduced the idea that energy is quantized in order to derive a formula for the observed frequency dependence of the energy emitted by a black body. In 1905, Albert Einstein explained the photoelectric effect by postulating that light consists of discrete energy quanta, later called photons. During the 1920s, Heisenberg, Born, Jordan, Schrödinger, and Dirac unified these discoveries into a coherent mathematical framework.</p>
+
+                <div class="mw-heading mw-heading3">
+                  <h3 id="Solvay_Conferences">The Solvay Conferences</h3>
+                  <span class="mw-editsection">[<a href="#edit-5">edit</a>]</span>
+                </div>
+
+                <p>The Fifth Solvay International Conference on Electrons and Photons in October 1927 brought together twenty-nine of the world's most notable physicists to discuss the newly formulated quantum theory. The famous Bohr–Einstein debates over the completeness and probabilistic nature of quantum mechanics took center stage and shaped the foundations of modern physics for decades.</p>
+
+                <div class="mw-heading mw-heading2">
+                  <h2 id="Applications">Applications</h2>
+                  <span class="mw-editsection">[<a href="#edit-6">edit</a>]</span>
+                </div>
+
+                <p>Quantum mechanics has had enormous success in explaining many of the features of our universe, with regard to small-scale and discrete quantities and interactions which cannot be explained by classical methods. Modern electronics, including transistors, solid-state lasers, LEDs, magnetic resonance imaging (MRI), atomic clocks, and emerging quantum computers, all rely directly on quantum principles.</p>
+
+                <div class="mw-heading mw-heading2">
+                  <h2 id="References">References</h2>
+                  <span class="mw-editsection">[<a href="#edit-7">edit</a>]</span>
+                </div>
+
+                <div class="reflist">
+                  <ol class="references">
+                    <li id="cite_note-1">Feynman, Richard; Leighton, Robert; Sands, Matthew (1964). <em>The Feynman Lectures on Physics</em>, Vol. 3. California Institute of Technology.</li>
+                    <li id="cite_note-2">Griffiths, David J.; Schroeter, Darrell F. (2018). <em>Introduction to Quantum Mechanics</em> (3rd ed.). Cambridge University Press.</li>
+                    <li id="cite_note-3">Dirac, P. A. M. (1930). <em>The Principles of Quantum Mechanics</em>. Oxford University Press.</li>
+                  </ol>
+                </div>
+
+                <table class="navbox">
+                  <tbody>
+                    <tr><th colspan="2" class="navbox-title">Topics in Quantum Mechanics</th></tr>
+                    <tr>
+                      <th class="navbox-group">Foundations</th>
+                      <td class="navbox-list"><a href="#hilbert">Hilbert space</a> · <a href="#superposition">Superposition</a> · <a href="#entanglement">Entanglement</a> · <a href="#decoherence">Decoherence</a></td>
+                    </tr>
+                    <tr>
+                      <th class="navbox-group">Interpretations</th>
+                      <td class="navbox-list"><a href="#copenhagen">Copenhagen</a> · <a href="#many-worlds">Many-worlds</a> · <a href="#pilot-wave">De Broglie–Bohm</a> · <a href="#qbism">QBism</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="catlinks">
+                  <strong>Categories:</strong> <a href="#cat1">Quantum mechanics</a> · <a href="#cat2">Theoretical physics</a> · <a href="#cat3">Featured articles</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <div class="vector-column-end">
+        <div id="vector-appearance-pinned-container">
+          <div><strong>Appearance</strong></div>
+          <p>Text: Standard · Width: Standard</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mw-footer-container">
+    <footer>
+      <p>Text is available under the Creative Commons Attribution-ShareAlike License; additional terms may apply.</p>
+    </footer>
+  </div>
+</body>
+</html>

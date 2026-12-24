@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="wf-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#wf-grad)"/>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M16 20h6.2l4.8 18.2L32 21.5h4.2l5 16.7L46 20h6l-7.8 25h-5.4l-4.7-15.4L29.4 45H24L16 20z" fill="#f8fafc"/>
+  <circle cx="49" cy="43" r="3.5" fill="#38bdf8"/>
+</svg>

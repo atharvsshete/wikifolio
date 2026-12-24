@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WikiFolio</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wf-popup">
+    <header class="wf-header">
+      <div class="wf-brand">
+        <img src="../icons/icon.svg" alt="" class="wf-logo" width="28" height="28">
+        <div>
+          <h1 class="wf-title">WikiFolio</h1>
+          <p class="wf-subtitle">100% local · Zero tracking</p>
+        </div>
+      </div>
+      <label class="wf-switch" title="Enable or disable WikiFolio">
+        <input type="checkbox" id="toggle-enabled" aria-label="Enable WikiFolio">
+        <span class="wf-slider"></span>
+      </label>
+    </header>
+
+    <main id="controls-body" class="wf-body">
+      <section class="wf-section">
+        <div class="wf-section-head">
+          <span class="wf-label">Theme</span>
+          <span class="wf-hint" id="theme-active-label">System</span>
+        </div>
+        <div class="wf-theme-grid" id="theme-grid" role="radiogroup" aria-label="Color Theme">
+          <button type="button" class="wf-theme-card" data-theme="system">
+            <span class="wf-swatch wf-swatch-system"></span>
+            <span>System</span>
+          </button>
+          <button type="button" class="wf-theme-card" data-theme="light">
+            <span class="wf-swatch" style="background:#ffffff;border-color:#cbd5e1;"><i style="background:#1d4ed8"></i></span>
+            <span>Crisp Light</span>
+          </button>
+          <button type="button" class="wf-theme-card" data-theme="sepia">
+            <span class="wf-swatch" style="background:#f7f1e3;border-color:#d6c7a9;"><i style="background:#9a4b1f"></i></span>
+            <span>Warm Sepia</span>
+          </button>
+          <button type="button" class="wf-theme-card" data-theme="sage">
+            <span class="wf-swatch" style="background:#eef3ee;border-color:#bfd0c1;"><i style="background:#1f6e4a"></i></span>
+            <span>Soft Sage</span>
+          </button>
+          <button type="button" class="wf-theme-card" data-theme="slate">
+            <span class="wf-swatch" style="background:#141923;border-color:#334155;"><i style="background:#60a5fa"></i></span>
+            <span>Slate Dark</span>
+          </button>
+          <button type="button" class="wf-theme-card" data-theme="oled">
+            <span class="wf-swatch" style="background:#000000;border-color:#262d3d;"><i style="background:#7dd3fc"></i></span>
+            <span>Midnight</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="wf-section">
+        <span class="wf-label">Typography</span>
+        <div class="wf-font-grid" id="font-grid">
+          <button type="button" class="wf-font-btn" data-font="serif">
+            <span class="wf-font-glyph" style="font-family: Georgia, serif;">Aa</span>
+            <span>Serif</span>
+          </button>
+          <button type="button" class="wf-font-btn" data-font="sans">
+            <span class="wf-font-glyph" style="font-family: -apple-system, sans-serif;">Aa</span>
+            <span>Sans</span>
+          </button>
+          <button type="button" class="wf-font-btn" data-font="humanist">
+            <span class="wf-font-glyph" style="font-family: Optima, Candara, sans-serif;">Aa</span>
+            <span>Humanist</span>
+          </button>
+          <button type="button" class="wf-font-btn" data-font="mono">
+            <span class="wf-font-glyph" style="font-family: ui-monospace, monospace;">Aa</span>
+            <span>Mono</span>
+          </button>
+        </div>
+
+        <div class="wf-range-row">
+          <label for="range-font-size">Font size</label>
+          <input type="range" id="range-font-size" min="14" max="24" step="1" value="18">
+          <output id="out-font-size" for="range-font-size">18px</output>
+        </div>
+
+        <div class="wf-range-row">
+          <label for="range-line-height">Line height</label>
+          <input type="range" id="range-line-height" min="1.35" max="2.1" step="0.05" value="1.72">
+          <output id="out-line-height" for="range-line-height">1.72</output>
+        </div>
+      </section>
+
+      <section class="wf-section">
+        <span class="wf-label">Reading Width</span>
+        <div class="wf-seg" id="width-seg">
+          <button type="button" class="wf-seg-btn" data-width="narrow">Narrow</button>
+          <button type="button" class="wf-seg-btn" data-width="medium">Medium</button>
+          <button type="button" class="wf-seg-btn" data-width="wide">Wide</button>
+        </div>
+      </section>
+
+      <section class="wf-section wf-toggles">
+        <label class="wf-toggle-row">
+          <span>Sticky Table of Contents</span>
+          <input type="checkbox" id="toggle-toc">
+        </label>
+        <label class="wf-toggle-row">
+          <span>Quiet Chrome <small>(hide banners, hover [edit])</small></span>
+          <input type="checkbox" id="toggle-quiet">
+        </label>
+        <label class="wf-toggle-row">
+          <span>Floating <code>Aa</code> trigger on page</span>
+          <input type="checkbox" id="toggle-floating">
+        </label>
+      </section>
+
+      <section class="wf-section wf-css-quick">
+        <div class="wf-section-head">
+          <span class="wf-label">Quick Custom CSS</span>
+          <button type="button" class="wf-link-btn" id="btn-open-studio">Open CSS Studio →</button>
+        </div>
+        <textarea
+          id="quick-css-input"
+          class="wf-css-textarea"
+          rows="3"
+          spellcheck="false"
+          placeholder=":root { --wf-accent: #e11d48; }"
+          aria-label="Quick Custom CSS"
+        ></textarea>
+        <div class="wf-css-bar">
+          <span class="wf-status" id="css-status">Live preview active</span>
+          <button type="button" class="wf-mini-btn" id="btn-save-css">Save CSS</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
