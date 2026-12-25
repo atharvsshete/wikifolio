@@ -48,3 +48,7 @@ python3 tests/run_firefox_tests.py
 Place geckodriver in `.test/geckodriver` or `/tmp/geckodriver-0.37.1`. The cover fixture uses [NASA/JPL-Caltech GALEX image PIA04921](https://images-assets.nasa.gov/image/PIA04921/PIA04921~medium.jpg) and is excluded from the extension package.
 
 The test suite launches an isolated headless Firefox instance via geckodriver against local Vector 2022 and Vector Legacy Wikipedia fixtures, verifies themes, contrast, typography, width controls, sticky ToC scroll-spy, instant enable/disable, custom CSS persistence across reloads, and zero horizontal overflow at desktop (`1280px`) and mobile (`460px`) widths, and captures review screenshots in `review/`.
+
+## Interactive preview
+
+Open [the self-contained preview](review/reader-preview.html) in a browser to try the reader with the local Andromeda fixture. Select **T** to change the theme. Preview settings last only until reload. The preview omits the extension-only CSS editor and Wikipedia menus. The [embedded version](review/reader-frame.html) is sized for a narrow pane. Both previews are snapshots and are excluded from the Firefox package.
