@@ -27,7 +27,7 @@ REVIEW_DIR = ROOT / "review"
 GECKODRIVER = ROOT / ".test/geckodriver"
 if not GECKODRIVER.exists():
     GECKODRIVER = Path("/tmp/geckodriver-0.37.1")
-EXT_ID = "wikifolio@local.extension"
+EXT_ID = "wikifolio@atharvsshete.github.io"
 
 
 def find_free_port() -> int:

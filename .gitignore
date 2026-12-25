@@ -5,7 +5,3 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .test/
-
-# Third-party reference material, excluded from distribution
-/dist/wikiwand-*.xpi
-/review/wikiwand/
