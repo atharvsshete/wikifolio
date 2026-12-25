@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "WikiFolio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Clean, private, 100% local editorial reading experience and custom CSS studio for Wikipedia.",
   "icons": {
     "48": "icons/icon.svg",

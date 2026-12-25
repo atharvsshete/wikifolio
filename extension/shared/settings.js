@@ -7,9 +7,14 @@
   const DEFAULT_SETTINGS = Object.freeze({
     enabled: true,
     theme: 'system', // system | light | sepia | sage | slate | oled
-    fontFamily: 'sans', // serif | sans | humanist | mono
-    fontSize: 17, // 14..24
-    lineHeight: 1.72, // 1.35..2.1
+    headingFont: 'serif',
+    corners: 'rounded',
+    cover: 'show',
+    links: 'underline',
+    articles: 'pics',
+    fontFamily: 'serif', // serif | sans | humanist | mono
+    fontSize: 15, // 14..24
+    lineHeight: 1.44, // 1.35..2.1
     width: 'medium', // narrow | medium | wide
     showToc: true,
     quietChrome: true,
@@ -22,21 +27,21 @@
       id: 'light',
       label: 'Crisp Light',
       isDark: false,
-      swatchBg: '#ffffff',
+      swatchBg: '#eff3f8',
       swatchSurface: '#f4f6f9',
       swatchFg: '#1e293b',
       swatchAccent: '#1d4ed8',
       vars: {
-        '--wf-bg': '#ffffff',
-        '--wf-surface': '#fbfcfd',
-        '--wf-surface-alt': '#f3f5f8',
-        '--wf-fg': '#24292f',
-        '--wf-fg-muted': '#656d76',
-        '--wf-heading': '#0d1117',
+        '--wf-bg': '#eff3f8',
+        '--wf-surface': '#eff3f8',
+        '--wf-surface-alt': '#e2e8f1',
+        '--wf-fg': '#191d24',
+        '--wf-fg-muted': '#59677d',
+        '--wf-heading': '#191d24',
         '--wf-accent': '#2563eb',
         '--wf-accent-hover': '#1d4ed8',
         '--wf-accent-soft': 'rgba(37, 99, 235, 0.08)',
-        '--wf-border': '#eaeef2',
+        '--wf-border': '#d3dce8',
         '--wf-shadow': '0 2px 12px rgba(15, 23, 42, 0.04)',
         '--wf-code-bg': '#f4f6f8',
         '--wf-quote-bg': '#f9fafb'
@@ -88,6 +93,30 @@
         '--wf-shadow': '0 4px 20px rgba(16, 32, 22, 0.05)',
         '--wf-code-bg': '#dde7de',
         '--wf-quote-bg': '#e5eee6'
+      }
+    },
+    nature: {
+      id: 'nature',
+      label: 'Nature',
+      isDark: true,
+      swatchBg: '#2e2924',
+      swatchSurface: '#2e2924',
+      swatchFg: '#faf7f3',
+      swatchAccent: '#e8ba87',
+      vars: {
+        '--wf-bg': '#2e2924',
+        '--wf-surface': '#2e2924',
+        '--wf-surface-alt': '#484038',
+        '--wf-fg': '#faf7f3',
+        '--wf-fg-muted': '#c2b9b0',
+        '--wf-heading': '#faf7f3',
+        '--wf-accent': '#e8ba87',
+        '--wf-accent-hover': '#fddab5',
+        '--wf-accent-soft': 'rgba(96, 165, 250, 0.14)',
+        '--wf-border': '#564b40',
+        '--wf-shadow': '0 6px 24px rgba(0, 0, 0, 0.35)',
+        '--wf-code-bg': '#413a33',
+        '--wf-quote-bg': '#39312a'
       }
     },
     slate: {
@@ -144,8 +173,8 @@
     serif: {
       id: 'serif',
       label: 'Editorial Serif',
-      body: "'Newsreader', 'Charter', 'Iowan Old Style', 'Georgia', serif",
-      heading: "'Newsreader', 'Charter', 'Iowan Old Style', 'Georgia', serif"
+      body: "'Noto Serif', 'Newsreader', 'Charter', 'Iowan Old Style', 'Georgia', serif",
+      heading: "'Noto Serif', 'Newsreader', 'Charter', 'Iowan Old Style', 'Georgia', serif"
     },
     sans: {
       id: 'sans',
@@ -169,7 +198,7 @@
 
   const WIDTH_PRESETS = Object.freeze({
     narrow: { id: 'narrow', label: 'Narrow', value: '640px' },
-    medium: { id: 'medium', label: 'Medium', value: '760px' },
+    medium: { id: 'medium', label: 'Medium', value: '700px' },
     wide: { id: 'wide', label: 'Wide', value: '920px' }
   });
 
@@ -199,7 +228,7 @@
 
   function sanitizeSettings(raw) {
     const src = raw && typeof raw === 'object' ? raw : {};
-    const validThemes = ['system', 'light', 'sepia', 'sage', 'slate', 'oled'];
+    const validThemes = ['system', ...Object.keys(THEMES)];
     const validFonts = Object.keys(FONT_PRESETS);
     const validWidths = Object.keys(WIDTH_PRESETS);
 
@@ -207,6 +236,11 @@
     return {
       enabled: typeof src.enabled === 'boolean' ? src.enabled : DEFAULT_SETTINGS.enabled,
       theme: validThemes.includes(rawTheme) ? rawTheme : DEFAULT_SETTINGS.theme,
+      headingFont: validFonts.includes(src.headingFont) ? src.headingFont : 'serif',
+      corners: src.corners === 'square' ? 'square' : 'rounded',
+      cover: src.cover === 'hide' ? 'hide' : 'show',
+      links: src.links === 'color' ? 'color' : 'underline',
+      articles: ['full', 'pics', 'text'].includes(src.articles) ? src.articles : 'pics',
       fontFamily: validFonts.includes(src.fontFamily) ? src.fontFamily : DEFAULT_SETTINGS.fontFamily,
       fontSize: Math.round(clamp(src.fontSize, 14, 24, DEFAULT_SETTINGS.fontSize)),
       lineHeight: Math.round(clamp(src.lineHeight, 1.35, 2.1, DEFAULT_SETTINGS.lineHeight) * 100) / 100,
@@ -237,11 +271,12 @@
       vars: Object.assign({}, theme.vars, {
         '--wf-width': width.value,
         '--wf-font-body': font.body,
-        '--wf-font-heading': font.heading,
+        '--wf-font-heading': FONT_PRESETS[settings.headingFont].heading,
         '--wf-font-size': settings.fontSize + 'px',
         '--wf-line-height': String(settings.lineHeight),
         '--wf-toc-width': '252px',
-        '--wf-radius': '12px'
+        '--wf-radius': settings.corners === 'rounded' ? '22px' : '5px',
+        '--wf-accent': settings.links === 'underline' ? theme.vars['--wf-fg'] : theme.vars['--wf-accent']
       })
     };
   }

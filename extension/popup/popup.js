@@ -10,6 +10,7 @@
     sepia: 'Warm Sepia',
     sage: 'Soft Sage',
     slate: 'Slate Dark',
+    nature: 'Nature',
     oled: 'AMOLED Black'
   };
 

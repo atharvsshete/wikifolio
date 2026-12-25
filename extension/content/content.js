@@ -10,9 +10,9 @@
   const TOC_MOBILE_BTN_ID = 'wf-toc-mobile-btn';
   const TOC_BACKDROP_ID = 'wf-toc-backdrop';
   const SIDEBAR_EXPAND_ID = 'wf-sidebar-expand-btn';
-  const ARTICLE_META_ID = 'wf-article-meta';
+
   const LIGHTBOX_ID = 'wf-lightbox';
-  const HEADER_ACTIONS_ID = 'wf-header-actions';
+
   const CITE_POPOVER_ID = 'wf-cite-popover';
   const FLOAT_TRIGGER_ID = 'wf-floating-trigger';
   const QUICK_PANEL_ID = 'wf-quick-panel';
@@ -98,6 +98,7 @@
     if (currentSettings.enabled) {
       root.classList.add('wf-active');
       root.dataset.wfTheme = resolvedThemeId;
+      for (const name of ['links','cover','articles','corners']) root.setAttribute('data-wf-' + name, currentSettings[name]);
       root.dataset.wfWidth = currentSettings.width;
       root.dataset.wfFont = currentSettings.fontFamily;
       root.classList.toggle('wf-dark', isDark);
@@ -111,6 +112,7 @@
       applyCustomCss(cssToApply, true);
     } else {
       root.classList.remove(
+        'wf-native',
         'wf-active',
         'wf-dark',
         'wf-show-toc',
@@ -119,6 +121,7 @@
         'wf-toc-drawer-active'
       );
       delete root.dataset.wfTheme;
+      for (const name of ['links','cover','articles','corners']) root.removeAttribute('data-wf-' + name);
       delete root.dataset.wfWidth;
       delete root.dataset.wfFont;
       applyThemeVars({}, false);
@@ -187,7 +190,7 @@
   }
 
   // =========================================================================
-  // DOM Enhancements (Table scroll wrappers, Sticky ToC + Scroll-Spy, Aa UI)
+  // DOM Enhancements (Table scroll wrappers, Sticky ToC + Scroll-Spy, Reading Tools)
   // =========================================================================
 
   function wrapWikitables() {
@@ -249,44 +252,18 @@
     sidebar.id = TOC_SIDEBAR_ID;
     sidebar.setAttribute('aria-label', 'Table of contents');
 
-    // Wikiwand-style top brand bar + desktop collapse button
-    const brandBar = document.createElement('div');
-    brandBar.className = 'wf-toc-brandbar';
-
-    const brand = document.createElement('span');
-    brand.className = 'wf-toc-brand';
-    const dot = document.createElement('span');
-    dot.className = 'wf-toc-brand-dot';
-    brand.appendChild(dot);
-    brand.appendChild(document.createTextNode('WikiFolio'));
-
     const collapseBtn = document.createElement('button');
     collapseBtn.type = 'button';
     collapseBtn.className = 'wf-toc-collapse-btn';
     collapseBtn.title = 'Collapse sidebar';
     collapseBtn.setAttribute('aria-label', 'Collapse table of contents sidebar');
-    collapseBtn.textContent = '‹';
+    collapseBtn.textContent = '☰';
     collapseBtn.addEventListener('click', () => {
       document.documentElement.classList.add('wf-sidebar-collapsed');
     });
 
-    brandBar.appendChild(brand);
-    brandBar.appendChild(collapseBtn);
-    sidebar.appendChild(brandBar);
-
-    const progressWrap = document.createElement('div');
-    progressWrap.className = 'wf-toc-progress';
-    const progressBar = document.createElement('div');
-    progressBar.className = 'wf-toc-progress-bar';
-    progressWrap.appendChild(progressBar);
-    sidebar.appendChild(progressWrap);
-
     const header = document.createElement('div');
     header.className = 'wf-toc-header';
-
-    const title = document.createElement('span');
-    title.className = 'wf-toc-title';
-    title.textContent = 'Table of Contents';
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -295,7 +272,7 @@
     closeBtn.textContent = '×';
     closeBtn.addEventListener('click', () => setTocDrawerOpen(false));
 
-    header.appendChild(title);
+    header.appendChild(collapseBtn);
     header.appendChild(closeBtn);
     sidebar.appendChild(header);
 
@@ -304,43 +281,28 @@
 
     tocItems = [];
 
-    // Optional "Top" entry for article intro
+    // Article title doubles as the jump to the top.
     const firstHeading = document.getElementById('firstHeading');
     if (firstHeading) {
-      const topLi = document.createElement('li');
-      topLi.className = 'wf-toc-item wf-toc-level-2';
       const topLink = document.createElement('a');
       topLink.className = 'wf-toc-link wf-toc-active';
       topLink.href = '#firstHeading';
-      topLink.textContent = '(Top)';
+      topLink.textContent = firstHeading.textContent.trim();
       topLink.addEventListener('click', (e) => {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         setActiveTocItem(0);
         setTocDrawerOpen(false);
       });
-      topLi.appendChild(topLink);
-      list.appendChild(topLi);
+      header.insertBefore(topLink, closeBtn);
       tocItems.push({ el: firstHeading, link: topLink, id: 'firstHeading' });
     }
 
-    let h2Count = 0;
-    let h3Count = 0;
-
+    let parent = null;
     rawHeadings.forEach((heading, idx) => {
       const level = Number(heading.tagName.slice(1)) || 2;
       const id = extractHeadingId(heading, idx + 1);
       const label = extractHeadingText(heading);
-
-      let numText = '';
-      if (level === 2) {
-        h2Count += 1;
-        h3Count = 0;
-        numText = String(h2Count);
-      } else if (level === 3) {
-        h3Count += 1;
-        numText = `${h2Count}.${h3Count}`;
-      }
 
       const li = document.createElement('li');
       li.className = 'wf-toc-item wf-toc-level-' + level;
@@ -350,11 +312,19 @@
       link.href = '#' + encodeURIComponent(id);
       link.dataset.wfTarget = id;
 
-      if (numText) {
-        const numSpan = document.createElement('span');
-        numSpan.className = 'wf-toc-num';
-        numSpan.textContent = numText;
-        link.appendChild(numSpan);
+      if (level === 2) parent = {li, children:[]};
+      else if (parent) {
+        const group = parent;
+        if (!group.children.length) {
+          group.toggle = button(group.li, 'Toggle subsections', () => {
+            const open = group.toggle.getAttribute('aria-expanded') !== 'true';
+            group.toggle.setAttribute('aria-expanded', String(open));
+            group.children.forEach(child => child.hidden = !open);
+          }, '›');
+          group.toggle.setAttribute('aria-expanded', 'false');
+        }
+        group.children.push(li);
+        li.hidden = true;
       }
       const labelSpan = document.createElement('span');
       labelSpan.textContent = label;
@@ -378,37 +348,6 @@
     });
 
     sidebar.appendChild(list);
-
-    // Wikiwand-style bottom utility bar inside docked sidebar
-    const footer = document.createElement('div');
-    footer.className = 'wf-toc-footer';
-
-    const styleBtn = document.createElement('button');
-    styleBtn.type = 'button';
-    styleBtn.className = 'wf-toc-foot-btn';
-    styleBtn.textContent = 'Aa Style';
-    styleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const panel = document.getElementById(QUICK_PANEL_ID);
-      if (panel) {
-        panel.classList.toggle('wf-open');
-        syncQuickPanelState();
-      }
-    });
-
-    const amoledBtn = document.createElement('button');
-    amoledBtn.type = 'button';
-    amoledBtn.className = 'wf-toc-foot-btn';
-    amoledBtn.id = 'wf-sidebar-amoled-btn';
-    amoledBtn.textContent = currentSettings.theme === 'oled' ? 'Light' : 'AMOLED';
-    amoledBtn.addEventListener('click', () => {
-      const nextTheme = currentSettings.theme === 'oled' ? 'light' : 'oled';
-      updateSettingFromPage({ theme: nextTheme });
-    });
-
-    footer.appendChild(styleBtn);
-    footer.appendChild(amoledBtn);
-    sidebar.appendChild(footer);
 
     // Desktop expand button when sidebar is collapsed
     const expandBtn = document.createElement('button');
@@ -438,7 +377,7 @@
     document.body.appendChild(expandBtn);
     document.body.appendChild(mobileBtn);
 
-    setupScrollSpy(progressBar);
+    setupScrollSpy();
   }
 
   function setTocDrawerOpen(open) {
@@ -461,15 +400,8 @@
     });
   }
 
-  function updateScrollSpy(progressBar) {
+  function updateScrollSpy() {
     if (tocItems.length === 0) return;
-
-    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if (progressBar) {
-      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
-      progressBar.style.width = pct.toFixed(1) + '%';
-    }
 
     const offset = 120;
     let activeIdx = 0;
@@ -481,10 +413,11 @@
         break;
       }
     }
+    while (activeIdx > 0 && tocItems[activeIdx].link.parentElement.hidden) activeIdx--;
     setActiveTocItem(activeIdx);
   }
 
-  function setupScrollSpy(progressBar) {
+  function setupScrollSpy() {
     if (tocObserver) {
       tocObserver.disconnect();
       tocObserver = null;
@@ -495,7 +428,7 @@
       scrollRafPending = true;
       window.requestAnimationFrame(() => {
         scrollRafPending = false;
-        updateScrollSpy(progressBar);
+        updateScrollSpy();
       });
     };
 
@@ -510,11 +443,11 @@
       tocItems.forEach((item) => tocObserver.observe(item.el));
     }
 
-    updateScrollSpy(progressBar);
+    updateScrollSpy();
   }
 
   // =========================================================================
-  // Floating Aa Trigger & Compact Inline Quick Panel
+  // Reading tools and preferences
   // =========================================================================
 
   function updateSettingFromPage(partial) {
@@ -535,263 +468,229 @@
     if (panel) panel.classList.remove('wf-open');
   }
 
+  function element(tag, parent, text) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  function button(parent, label, action, text) {
+    const btn = element('button', parent, text);
+    btn.type = 'button';
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+    btn.addEventListener('click', action);
+    return btn;
+  }
+
   function buildFloatingTrigger() {
-    if (document.getElementById(FLOAT_TRIGGER_ID)) return;
-
-    const trigger = document.createElement('button');
-    trigger.id = FLOAT_TRIGGER_ID;
-    trigger.type = 'button';
-    trigger.title = 'WikiFolio Typography & Theme';
-    trigger.setAttribute('aria-label', 'WikiFolio Typography and Theme Controls');
-    trigger.textContent = 'Aa';
-
-    const panel = document.createElement('div');
+    const rail = element('nav', document.body);
+    rail.id = 'wf-rail';
+    rail.setAttribute('aria-label', 'Reading tools');
+    const panel = element('div', document.body);
     panel.id = QUICK_PANEL_ID;
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'WikiFolio Quick Controls');
-
-    const head = document.createElement('div');
-    head.className = 'wf-qp-head';
-    const brand = document.createElement('span');
-    brand.className = 'wf-qp-brand';
-    brand.textContent = 'WikiFolio';
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'wf-qp-chip';
-    closeBtn.textContent = '✕';
-    closeBtn.style.padding = '2px 7px';
-    closeBtn.addEventListener('click', closeQuickPanel);
-    head.appendChild(brand);
-    head.appendChild(closeBtn);
-    panel.appendChild(head);
-
-    // Themes
-    const themeSec = document.createElement('div');
-    themeSec.className = 'wf-qp-section';
-    const themeLabel = document.createElement('span');
-    themeLabel.className = 'wf-qp-label';
-    themeLabel.textContent = 'Theme';
-    const themeGrid = document.createElement('div');
-    themeGrid.className = 'wf-qp-themes';
-
-    const themeChoices = [
-      ['system', 'System'],
-      ['light', 'Light'],
-      ['sepia', 'Sepia'],
-      ['sage', 'Sage'],
-      ['slate', 'Slate'],
-      ['oled', 'AMOLED']
-    ];
-    for (const [id, label] of themeChoices) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'wf-qp-chip';
-      btn.dataset.wfAction = 'theme';
-      btn.dataset.wfValue = id;
-      btn.textContent = label;
-      btn.addEventListener('click', () => updateSettingFromPage({ theme: id }));
-      themeGrid.appendChild(btn);
-    }
-    themeSec.appendChild(themeLabel);
-    themeSec.appendChild(themeGrid);
-    panel.appendChild(themeSec);
-
-    // Font Size stepper
-    const sizeSec = document.createElement('div');
-    sizeSec.className = 'wf-qp-section';
-    const sizeRow = document.createElement('div');
-    sizeRow.className = 'wf-qp-row';
-    const sizeLabel = document.createElement('span');
-    sizeLabel.className = 'wf-qp-label';
-    sizeLabel.style.marginBottom = '0';
-    sizeLabel.textContent = 'Text Size';
-
-    const sizeControls = document.createElement('div');
-    sizeControls.className = 'wf-qp-row';
-    const decBtn = document.createElement('button');
-    decBtn.type = 'button';
-    decBtn.className = 'wf-qp-chip';
-    decBtn.textContent = 'A−';
-    decBtn.addEventListener('click', () =>
-      updateSettingFromPage({ fontSize: Math.max(14, currentSettings.fontSize - 1) })
-    );
-    const sizeVal = document.createElement('span');
-    sizeVal.id = 'wf-qp-size-val';
-    sizeVal.style.minWidth = '38px';
-    sizeVal.style.textAlign = 'center';
-    sizeVal.style.fontWeight = '600';
-    const incBtn = document.createElement('button');
-    incBtn.type = 'button';
-    incBtn.className = 'wf-qp-chip';
-    incBtn.textContent = 'A+';
-    incBtn.addEventListener('click', () =>
-      updateSettingFromPage({ fontSize: Math.min(24, currentSettings.fontSize + 1) })
-    );
-    sizeControls.appendChild(decBtn);
-    sizeControls.appendChild(sizeVal);
-    sizeControls.appendChild(incBtn);
-    sizeRow.appendChild(sizeLabel);
-    sizeRow.appendChild(sizeControls);
-    sizeSec.appendChild(sizeRow);
-    panel.appendChild(sizeSec);
-
-    // Width
-    const widthSec = document.createElement('div');
-    widthSec.className = 'wf-qp-section';
-    const widthLabel = document.createElement('span');
-    widthLabel.className = 'wf-qp-label';
-    widthLabel.textContent = 'Reading Width';
-    const widthSeg = document.createElement('div');
-    widthSeg.className = 'wf-qp-seg';
-    for (const [id, label] of [
-      ['narrow', 'Narrow'],
-      ['medium', 'Medium'],
-      ['wide', 'Wide']
-    ]) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'wf-qp-chip';
-      btn.dataset.wfAction = 'width';
-      btn.dataset.wfValue = id;
-      btn.textContent = label;
-      btn.addEventListener('click', () => updateSettingFromPage({ width: id }));
-      widthSeg.appendChild(btn);
-    }
-    widthSec.appendChild(widthLabel);
-    widthSec.appendChild(widthSeg);
-    panel.appendChild(widthSec);
-
-    // Actions
-    const actions = document.createElement('div');
-    actions.className = 'wf-qp-actions';
-
-    const cssBtn = document.createElement('button');
-    cssBtn.type = 'button';
-    cssBtn.className = 'wf-qp-btn';
-    cssBtn.textContent = 'Custom CSS';
-    cssBtn.addEventListener('click', () => {
-      if (typeof browser !== 'undefined' && browser.runtime && browser.runtime.sendMessage) {
-        browser.runtime.sendMessage({ type: 'WIKIFOLIO_OPEN_OPTIONS' }).catch(() => {});
-      }
-      closeQuickPanel();
-    });
-
-    const toggleBtn = document.createElement('button');
-    toggleBtn.type = 'button';
-    toggleBtn.className = 'wf-qp-btn';
-    toggleBtn.textContent = 'Disable';
-    toggleBtn.addEventListener('click', () => updateSettingFromPage({ enabled: false }));
-
-    actions.appendChild(cssBtn);
-    actions.appendChild(toggleBtn);
-    panel.appendChild(actions);
-
-    trigger.addEventListener('click', (e) => {
-      e.stopPropagation();
+    panel.setAttribute('aria-label', 'Reading preferences');
+    const trigger = button(rail, 'Typography and theme', () => {
       panel.classList.toggle('wf-open');
       syncQuickPanelState();
-    });
+    }, 'T');
+    trigger.id = FLOAT_TRIGGER_ID;
 
-    document.addEventListener('click', (e) => {
-      if (!panel.classList.contains('wf-open')) return;
-      if (panel.contains(e.target) || trigger.contains(e.target)) return;
-      closeQuickPanel();
-    });
+    function icon(label, path, action) {
+      const btn = button(rail, label, action);
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      const shape = document.createElementNS(svg.namespaceURI, 'path');
+      shape.setAttribute('d', path);
+      svg.append(shape);
+      btn.append(svg);
+      return btn;
+    }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeQuickPanel();
-        setTocDrawerOpen(false);
+    const search = element('div', document.body);
+    search.id = 'wf-find';
+    search.hidden = true;
+    const input = element('input', search);
+    input.type = 'search';
+    input.placeholder = 'Find in this article';
+    input.setAttribute('aria-label', input.placeholder);
+    const results = element('div', search);
+    input.addEventListener('input', () => {
+      results.replaceChildren();
+      const term = input.value.trim().toLocaleLowerCase();
+      if (!term) return;
+      for (const node of document.querySelectorAll('#mw-content-text :is(h2,h3,h4,p)')) {
+        const text = node.textContent.trim();
+        const i = text.toLocaleLowerCase().indexOf(term);
+        if (i < 0) continue;
+        button(results, 'Go to match', () => {
+          node.scrollIntoView({block: 'center'});
+          search.hidden = true;
+          node.animate([{backgroundColor: 'var(--wf-surface-alt)'}, {backgroundColor:'transparent'}], 1600);
+        }, text.slice(Math.max(0, i - 30), i + term.length + 70));
+        if (results.children.length >= 20) break;
+      }
+      if (!results.children.length) results.textContent = 'No matches';
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') results.querySelector('button')?.click();
+    });
+    const find = icon('Find in article (/)', 'M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0 M17 17l5 5', () => {
+      search.hidden = !search.hidden;
+      if (!search.hidden) input.focus();
+    });
+    const key = 'position:' + location.origin + location.pathname;
+    const bookmark = icon('Save reading position', 'M5 3h14v19l-7-5-7 5Z', async () => {
+      if (bookmark.getAttribute('aria-pressed') === 'true') {
+        const saved = (await browser.storage.local.get(key))[key];
+        if (saved != null) window.scrollTo(0, saved);
+        await browser.storage.local.remove(key);
+        setBookmark(false);
+      } else {
+        await browser.storage.local.set({[key]: window.scrollY});
+        setBookmark(true);
       }
     });
+    function setBookmark(saved) {
+      bookmark.setAttribute('aria-pressed', String(saved));
+      bookmark.title = saved ? 'Return to saved position and clear' : 'Save reading position';
+      bookmark.setAttribute('aria-label', bookmark.title);
+    }
+    browser.storage.local.get(key).then(data => setBookmark(data[key] != null));
+    icon('Custom CSS', 'M10 2h4l1 3 3 1 3 0 1 4-2 2 1 4-3 3-3-1-2 4H9l-1-3-3-1-3-3 1-3-1-4 3-2 3-1Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+      () => browser.runtime.sendMessage({type:'WIKIFOLIO_OPEN_OPTIONS'}));
+    button(rail, 'Show Wikipedia menus and search', () => {
+      if (document.documentElement.classList.toggle('wf-native')) {
+        document.querySelector('.vector-header-container, #mw-head')?.scrollIntoView({block:'start'});
+      }
+    }, 'W');
 
-    document.body.appendChild(trigger);
-    document.body.appendChild(panel);
-    syncQuickPanelState();
+    function select(parent, name, title, options) {
+      const label = element('label', parent, title);
+      const menu = element('select', label);
+      menu.dataset.setting = name;
+      for (const [id, value] of Object.entries(options)) element('option', menu, value).value = id;
+      menu.onchange = () => updateSettingFromPage({[name]:menu.value});
+    }
+    select(panel, 'theme', 'Themes', {system:'System', ...Object.fromEntries(
+      Object.entries(WF.THEMES).map(([id, theme]) => [id,theme.label]))});
+    const fonts = element('div', panel);
+    const names = {serif:'Serif',sans:'Sans',humanist:'Humanist',mono:'Mono'};
+    select(fonts, 'headingFont', 'Heading Fonts', names);
+    select(fonts, 'fontFamily', 'Body Fonts', names);
+    function segment(name, title, choices) {
+      const group = element('section', panel, title);
+      const row = element('div', group);
+      for (const [id, value] of Object.entries(choices)) {
+        const btn = button(row, title + ' ' + value, () => updateSettingFromPage({[name]:id}), value);
+        btn.dataset.setting = name;
+        btn.value = id;
+      }
+    }
+    segment('width','Article Width',{narrow:'S',medium:'M',wide:'L'});
+    segment('fontSize','Font Size',{14:'S',15:'M',18:'L'});
+    segment('corners','Border Radius',{rounded:'Rounded',square:'Square'});
+    segment('cover','Cover Image',{show:'Show',hide:'Hide'});
+    segment('links','Links Style',{underline:'Underline',color:'Color'});
+    segment('articles','Articles Style',{full:'Full',pics:'Pics',text:'Text'});
+    button(panel, 'Reset reading preferences', () => {
+      const defaults = {...WF.DEFAULT_SETTINGS};
+      for (const name of ['customCss','enabled','quietChrome','showToc','floatingTrigger']) delete defaults[name];
+      updateSettingFromPage(defaults);
+    }, 'Reset to defaults');
+
+    document.addEventListener('click', e => {
+      if (!panel.contains(e.target) && e.target !== trigger) closeQuickPanel();
+      if (!search.contains(e.target) && !find.contains(e.target)) search.hidden = true;
+    });
+    document.addEventListener('keydown', e => {
+      if (!currentSettings.enabled) return;
+      if (e.key === 'Escape') {
+        closeQuickPanel();
+        search.hidden = true;
+        setTocDrawerOpen(false);
+        document.documentElement.classList.remove('wf-native');
+      }
+      if (e.key === '/' && currentSettings.floatingTrigger && !e.ctrlKey && !e.metaKey && !e.altKey &&
+          !e.target.isContentEditable && !e.target.closest('input,textarea,select')) {
+        e.preventDefault();
+        search.hidden = true;
+        find.click();
+      }
+    });
   }
 
   function syncQuickPanelState() {
-    const amoledBtn = document.getElementById('wf-sidebar-amoled-btn');
-    if (amoledBtn) {
-      amoledBtn.textContent = currentSettings.theme === 'oled' ? 'Light' : 'AMOLED';
-    }
-    const hdrAmoled = document.getElementById('wf-hdr-amoled-btn');
-    if (hdrAmoled) {
-      hdrAmoled.classList.toggle('wf-hdr-active', currentSettings.theme === 'oled');
-      hdrAmoled.textContent = currentSettings.theme === 'oled' ? '● AMOLED' : '☾ AMOLED';
-    }
     const panel = document.getElementById(QUICK_PANEL_ID);
     if (!panel) return;
-    panel.querySelectorAll('[data-wf-action="theme"]').forEach((btn) => {
-      btn.classList.toggle('wf-selected', btn.dataset.wfValue === currentSettings.theme);
-    });
-    panel.querySelectorAll('[data-wf-action="width"]').forEach((btn) => {
-      btn.classList.toggle('wf-selected', btn.dataset.wfValue === currentSettings.width);
-    });
-    const sizeVal = document.getElementById('wf-qp-size-val');
-    if (sizeVal) sizeVal.textContent = currentSettings.fontSize + 'px';
+    for (const node of panel.querySelectorAll('[data-setting]')) {
+      const value = String(currentSettings[node.dataset.setting]);
+      if (node.tagName === 'SELECT') node.value = value;
+      else node.setAttribute('aria-pressed', String(node.value === value));
+    }
   }
 
-  function buildHeaderActions() {
-    if (document.getElementById(HEADER_ACTIONS_ID)) return;
-    const header = document.querySelector('.vector-header') || document.getElementById('mw-head');
-    if (!header) return;
+  // Copy only decoded pixels. Never request another thumbnail or image URL.
+  function paint(canvas, img) {
+    if (!img.naturalWidth) return;
+    canvas.width = Math.min(canvas.closest('#wf-related') ? 100 : 1600, img.naturalWidth);
+    canvas.height = Math.round(canvas.width * img.naturalHeight / img.naturalWidth);
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+  }
 
-    const actions = document.createElement('div');
-    actions.id = HEADER_ACTIONS_ID;
+  function buildArticleHeader() {
+    const title = document.querySelector('#firstHeading');
+    const article = document.querySelector('#mw-content-text .mw-parser-output');
+    if (!title || !article || document.body.matches('.ns-special, .action-edit, .action-history')) return;
+    const header = title.closest('.mw-body-header,.vector-page-titlebar') || title;
+    const images = [...article.querySelectorAll('img')].filter(img =>
+      !img.closest('.navbox,.ambox,.metadata,.mw-math-element,.sistersitebox') &&
+      !/\.(svg|gif)(\.png)?($|\?)/i.test(img.src) && (img.width >= 160 || !img.width));
+    const candidates = images.slice(0, 8);
+    const cover = document.createElement('canvas');
+    cover.id = 'wf-cover';
+    cover.setAttribute('aria-hidden','true');
+    function chooseCover() {
+      const photo = candidates.find(img => img.naturalWidth >= 200 && img.naturalHeight >= 120 &&
+        img.naturalWidth / img.naturalHeight >= 0.75 && img.naturalWidth / img.naturalHeight <= 3);
+      if (!photo) return;
+      paint(cover, photo);
+      header.before(cover);
+    }
+    for (const img of candidates) if (!img.complete) img.addEventListener('load', chooseCover, {once:true});
+    chooseCover();
 
-    const amoledBtn = document.createElement('button');
-    amoledBtn.type = 'button';
-    amoledBtn.id = 'wf-hdr-amoled-btn';
-    amoledBtn.className = 'wf-hdr-btn';
-    amoledBtn.title = 'Toggle AMOLED Black theme';
-    amoledBtn.textContent = currentSettings.theme === 'oled' ? '● AMOLED' : '☾ AMOLED';
-    amoledBtn.addEventListener('click', () => {
-      const next = currentSettings.theme === 'oled' ? 'light' : 'oled';
-      updateSettingFromPage({ theme: next });
-    });
-
-    const styleBtn = document.createElement('button');
-    styleBtn.type = 'button';
-    styleBtn.className = 'wf-hdr-btn';
-    styleBtn.title = 'Reading & Typography Controls';
-    styleBtn.textContent = 'Aa';
-    styleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const panel = document.getElementById(QUICK_PANEL_ID);
-      if (panel) {
-        panel.classList.toggle('wf-open');
-        syncQuickPanelState();
+    const description = article.querySelector('.shortdescription')?.textContent.trim();
+    if (description) {
+      const sub = document.createElement('div');
+      sub.id = 'wf-description';
+      sub.textContent = description;
+      header.after(sub);
+    }
+    const links = document.createElement('nav');
+    links.id = 'wf-related';
+    links.setAttribute('aria-label','Related articles');
+    const used = new Set();
+    for (const link of article.querySelectorAll('p a[href], .hatnote a[href], .infobox a[href]')) {
+      if (link.origin !== location.origin || !/^\/wiki\/[^:]+$/.test(link.pathname) ||
+          link.pathname === location.pathname || used.has(link.pathname) || !link.textContent.trim() ||
+          link.closest('.reference,.new,.mw-file-description')) continue;
+      used.add(link.pathname);
+      const card = element('a',links);
+      card.href = link.href;
+      const pic = images.find(img => img.alt && img.alt.toLowerCase().includes(link.textContent.trim().toLowerCase()));
+      if (pic) {
+        const thumb = element('canvas',card);
+        if (pic.complete) paint(thumb,pic);
+        else pic.addEventListener('load', () => paint(thumb,pic), {once:true});
       }
-    });
-
-    const cssBtn = document.createElement('button');
-    cssBtn.type = 'button';
-    cssBtn.className = 'wf-hdr-btn';
-    cssBtn.title = 'Open Custom CSS Studio';
-    cssBtn.textContent = 'CSS';
-    cssBtn.addEventListener('click', () => {
-      if (typeof browser !== 'undefined' && browser.runtime && browser.runtime.sendMessage) {
-        browser.runtime.sendMessage({ type: 'WIKIFOLIO_OPEN_OPTIONS' }).catch(() => {});
-      }
-    });
-
-    actions.appendChild(amoledBtn);
-    actions.appendChild(styleBtn);
-    actions.appendChild(cssBtn);
-    header.appendChild(actions);
-
-    // Wikiwand-style '/' shortcut to focus Wikipedia search
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
-      const tag = (e.target && e.target.tagName) || '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
-      const searchInput = document.getElementById('searchInput');
-      if (searchInput) {
-        e.preventDefault();
-        searchInput.focus();
-      }
-    });
+      const label = element('span',card,link.textContent.trim());
+      if (pic?.alt && pic.alt !== link.textContent.trim()) element('small',label,pic.alt);
+      if (used.size === 3) break;
+    }
+    if (links.children.length) article.before(links);
   }
 
   function buildCitationPopovers() {
@@ -835,31 +734,6 @@
     });
   }
 
-  function buildArticleMeta() {
-    if (document.getElementById(ARTICLE_META_ID)) return;
-    const heading = document.getElementById('firstHeading');
-    const content = document.querySelector('#mw-content-text .mw-parser-output');
-    if (!heading || !content) return;
-
-    const text = (content.innerText || content.textContent || '').trim();
-    const words = text ? text.split(/\s+/).length : 0;
-    const mins = Math.max(1, Math.round(words / 220));
-
-    const meta = document.createElement('div');
-    meta.id = ARTICLE_META_ID;
-
-    const pill = document.createElement('span');
-    pill.className = 'wf-meta-pill';
-    pill.textContent = `${mins} min read`;
-
-    const sep = document.createElement('span');
-    sep.textContent = `· ${words.toLocaleString()} words`;
-
-    meta.appendChild(pill);
-    meta.appendChild(sep);
-    heading.insertAdjacentElement('afterend', meta);
-  }
-
   function buildLightbox() {
     if (document.getElementById(LIGHTBOX_ID)) return;
 
@@ -874,8 +748,7 @@
     closeBtn.setAttribute('aria-label', 'Close media preview');
     closeBtn.textContent = '×';
 
-    const img = document.createElement('img');
-    img.alt = '';
+    const img = document.createElement('canvas');
 
     const cap = document.createElement('div');
     cap.className = 'wf-lb-caption';
@@ -902,8 +775,7 @@
       if (!targetImg || !targetImg.src) return;
       if (targetImg.classList.contains('mwe-math-fallback-image-inline') || targetImg.classList.contains('mwe-math-fallback-image-display')) return;
       e.preventDefault();
-      img.src = targetImg.currentSrc || targetImg.src;
-      img.alt = targetImg.alt || '';
+      paint(img, targetImg);
       const fig = targetImg.closest('figure');
       const figcaption = fig ? fig.querySelector('figcaption') : null;
       cap.textContent = (figcaption ? figcaption.textContent.trim() : '') || targetImg.alt || '';
@@ -915,8 +787,7 @@
     if (domInitialized) return;
     domInitialized = true;
     wrapWikitables();
-    buildHeaderActions();
-    buildArticleMeta();
+    buildArticleHeader();
     buildStickyToc();
     buildFloatingTrigger();
     buildLightbox();

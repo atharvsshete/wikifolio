@@ -24,7 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 EXT_DIR = ROOT / "extension"
 DIST_ZIP = ROOT / "dist" / "wikifolio.zip"
 REVIEW_DIR = ROOT / "review"
-GECKODRIVER = Path("/tmp/geckodriver-0.37.1")
+GECKODRIVER = ROOT / ".test/geckodriver"
+if not GECKODRIVER.exists():
+    GECKODRIVER = Path("/tmp/geckodriver-0.37.1")
 EXT_ID = "wikifolio@local.extension"
 
 
@@ -162,6 +164,7 @@ def build_test_addon_zip(dest_zip: Path):
         manifest_path = tmp_ext / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest["permissions"] = list(set(manifest["permissions"] + ["http://127.0.0.1/*"]))
+        manifest["content_scripts"][0]["all_frames"] = True
         manifest["content_scripts"][0]["matches"] = [
             "https://*.wikipedia.org/*",
             "http://127.0.0.1/tests/*",
@@ -267,6 +270,33 @@ def run_tests():
 
             # Open Wikipedia Vector 2022 fixture
             wiki_handle = driver.get_window_handle()
+            driver.get(wiki_url.replace("vector2022", "cover"))
+            wait_for(lambda: driver.execute_script("return document.querySelector('#wf-cover')?.width === 1280;"), desc="decoded cover")
+            assert driver.execute_script("return document.querySelectorAll('#wf-related a').length === 3")
+            for theme in ["light", "nature", "oled"]:
+                save_settings_via_extension(driver, {"theme": theme})
+                wait_for(lambda: driver.execute_script("return document.documentElement.dataset.wfTheme") == theme)
+                if theme == "nature":
+                    driver.execute_script("document.getElementById('wf-floating-trigger').click()")
+                driver.screenshot(REVIEW_DIR / f"reader-{theme}.png")
+                driver.execute_script("document.body.click()")
+            driver.execute_script("document.querySelector('[data-setting=cover][value=hide]').click()")
+            wait_for(lambda: driver.execute_script("return !document.querySelector('#wf-cover').offsetWidth"))
+            driver.execute_script("document.querySelector('#wf-quick-panel > button').click()")
+            wait_for(lambda: driver.execute_script("return document.querySelector('#wf-cover').offsetWidth === 764"))
+            assert driver.execute_script("return performance.getEntriesByType('resource').filter(r=>r.name.includes('andromeda.jpg')).length === 1")
+            assert driver.execute_script("""
+                const toggle = document.querySelector('#wf-toc-sidebar [aria-expanded]');
+                toggle.click();
+                const visible = document.querySelector('.wf-toc-level-3').offsetHeight > 0;
+                toggle.click();
+                document.querySelector('#wf-rail [title^="Find"]').click();
+                const field = document.querySelector('#wf-find input');
+                field.value = 'naked eye';
+                field.dispatchEvent(new Event('input'));
+                return visible && document.querySelectorAll('#wf-find button').length === 1;
+            """)
+            record("Local cover, related links, themes and reset")
             driver.get(wiki_url)
 
             # Test 1: document_start activation, editorial layout, sticky ToC, floating Aa
@@ -290,36 +320,53 @@ def run_tests():
                 desc="WikiFolio content script activation",
             )
             assert info["tocCount"] >= 6, f"Expected >=6 ToC links, got {info['tocCount']}"
-            assert info["triggerVisible"], "Floating Aa trigger should be visible"
+            assert info["triggerVisible"], "Typography toolbar trigger should be visible"
             assert info["tocVisible"], "Sticky ToC should be visible on 1280px desktop"
             assert info["hasTableWrapper"] >= 1, "Wikitable should be wrapped in .wf-table-scroll"
             assert info["overflow"] <= 0, f"Initial desktop overflow: {info['overflow']}px"
             record("Vector 2022 activation & DOM enhancements", f"tocLinks={info['tocCount']}, theme={info['theme']}, overflow={info['overflow']}px")
 
-            # Test 1b: Floating Aa trigger opens real quick panel & launches options page via background.js
+            assert driver.execute_script("""
+                const menus = document.querySelector('#wf-rail [title^="Show Wikipedia"]');
+                const search = document.querySelector('#searchInput');
+                const hidden = !search.offsetWidth;
+                menus.click();
+                const visible = search.offsetWidth > 0;
+                menus.click();
+                return hidden && visible && !search.offsetWidth;
+            """)
+            driver.execute_script("document.querySelector('#wf-rail [title^=Save]').click()")
+            wait_for(lambda: driver.execute_script("return !!document.querySelector('#wf-rail [aria-pressed=true]')"))
+            driver.refresh()
+            wait_for(lambda: driver.execute_script("return !!document.querySelector('#wf-rail [aria-pressed=true]')"))
+            driver.execute_script("document.querySelector('#wf-rail [aria-pressed=true]').click()")
+            wait_for(lambda: driver.execute_script("return !!document.querySelector('#wf-rail [aria-pressed=false]')"))
+            record("Native menus, local bookmark persistence and removal")
+
+            # Test the reading panel and options page launch via background.js
             before_handles = set(driver.get_window_handles())
             driver.execute_script(
                 """
                 document.getElementById('wf-floating-trigger').click();
                 const panel = document.getElementById('wf-quick-panel');
                 if (!panel.classList.contains('wf-open')) throw new Error('Quick panel did not open');
-                const btns = Array.from(panel.querySelectorAll('.wf-qp-btn'));
-                btns.find(b => b.textContent.includes('Custom CSS')).click();
+                document.querySelector("#wf-rail [title='Custom CSS']").click();
                 """
             )
             new_tab = wait_for(
                 lambda: next((h for h in driver.get_window_handles() if h not in before_handles), None),
-                desc="Options studio tab opened via Aa quick panel -> background.js",
+                desc="Options studio tab opened via reading panel -> background.js",
             )
             assert new_tab is not None
             driver.switch_to_window(wiki_handle)
-            record("Floating Aa quick panel & openOptionsPage", "opened options tab cleanly")
+            record("Typography toolbar quick panel & openOptionsPage", "opened options tab cleanly")
 
-            # Test 2: All 6 Themes + Contrast + Dark Math Inversion + Screenshots
+            # Test 2: All themes + Contrast + Dark Math Inversion + Screenshots
             themes_to_test = [
                 ("light", False, REVIEW_DIR / "desktop-light.png"),
                 ("sepia", False, REVIEW_DIR / "desktop-sepia.png"),
                 ("sage", False, None),
+                ("nature", True, None),
                 ("slate", True, REVIEW_DIR / "desktop-dark-slate.png"),
                 ("oled", True, REVIEW_DIR / "desktop-oled.png"),
                 ("system", False, None),
@@ -495,8 +542,18 @@ def run_tests():
             record("Custom CSS injection & reload persistence", "verified live update + persistence across reload + reset")
 
             # Test 7: Mobile 460px Zero Horizontal Overflow & Collapsible ToC Drawer
-            driver.set_window_rect(460, 844)
-            time.sleep(0.3)
+            # Firefox enforces a 500px minimum desktop window. Use a real 460px subframe.
+            driver.set_window_rect(640, 980)
+            driver.get("about:blank")
+            frame = driver.execute_script("""
+                const frame = document.createElement('iframe');
+                frame.style.cssText = 'width:460px;height:844px;border:none';
+                frame.src = arguments[0];
+                document.body.append(frame);
+                return frame;
+            """, [wiki_url])
+            driver._req("POST", f"/session/{driver.session_id}/frame", {"id": frame})
+            wait_for(lambda: driver.execute_script("return !!document.getElementById('wf-toc-mobile-btn')"))
             mobile_check = driver.execute_script(
                 """
                 const html = document.documentElement;
@@ -509,9 +566,14 @@ def run_tests():
                 };
                 """
             )
+            assert mobile_check["clientWidth"] == 460, mobile_check
             assert mobile_check["overflow"] <= 0, f"Mobile horizontal overflow: {mobile_check}"
             assert mobile_check["mobileBtnVisible"], "Mobile ToC drawer button should be visible at 460px"
-            driver.screenshot(REVIEW_DIR / "mobile-460px.png")
+            driver._req("POST", f"/session/{driver.session_id}/frame", {"id": None})
+            frame_id = frame["element-6066-11e4-a52e-4f735466cecf"]
+            shot = driver._req("GET", f"/session/{driver.session_id}/element/{frame_id}/screenshot")
+            (REVIEW_DIR / "mobile-460px.png").write_bytes(base64.b64decode(shot["value"]))
+            driver._req("POST", f"/session/{driver.session_id}/frame", {"id": frame})
 
             # Verify opening & closing mobile ToC drawer
             driver.execute_script("document.getElementById('wf-toc-mobile-btn').click();")
@@ -519,6 +581,7 @@ def run_tests():
             driver.execute_script("document.querySelector('#wf-toc-sidebar .wf-toc-close').click();")
             record("Mobile 460px layout & collapsible ToC", f"scrollWidth={mobile_check['scrollWidth']}, clientWidth={mobile_check['clientWidth']}, overflow={mobile_check['overflow']}px")
 
+            driver._req("POST", f"/session/{driver.session_id}/frame", {"id": None})
             # Test 8: Vector Legacy Fixture Compatibility
             driver.set_window_rect(1280, 900)
             driver.get(legacy_url)
@@ -548,7 +611,7 @@ def run_tests():
             driver.set_window_rect(420, 780)
             driver.get(popup_preview_url)
             wait_for(
-                lambda: driver.execute_script("return document.querySelectorAll('[data-theme]').length === 6;"),
+                lambda: driver.execute_script("return document.querySelectorAll('[data-theme]').length === 7;"),
                 desc="Popup UI render",
             )
             time.sleep(0.15)
